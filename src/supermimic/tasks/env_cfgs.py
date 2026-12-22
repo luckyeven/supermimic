@@ -1,4 +1,4 @@
-"""Environment configurations for SuperMimic representations."""
+"""Generalized-coordinate observations for B93 motion tracking."""
 
 from __future__ import annotations
 
@@ -43,30 +43,6 @@ root_lin_vel = _make_asset_obs_fn("root_link_lin_vel_w")
 root_ang_vel = _make_asset_obs_fn("root_link_ang_vel_w")
 joint_pos = _make_asset_obs_fn("joint_pos")
 joint_vel = _make_asset_obs_fn("joint_vel")
-
-
-# ---------------------------------------------------------------------------
-# Maximal coordinate observation terms
-# ---------------------------------------------------------------------------
-
-
-def _make_body_obs_fn(attr_name: str, *, subtract_origins: bool = False):
-  """Factory for observation terms that read a MotionCommand body attribute."""
-
-  def fn(env: ManagerBasedRlEnv, command_name: str = "motion") -> torch.Tensor:
-    command = cast(MotionCommand, env.command_manager.get_term(command_name))
-    val = getattr(command, attr_name)
-    if subtract_origins:
-      val = val - env.scene.env_origins.unsqueeze(1)
-    return val.reshape(env.num_envs, -1)
-
-  return fn
-
-
-body_pos_w = _make_body_obs_fn("robot_body_pos_w", subtract_origins=True)
-body_quat_w = _make_body_obs_fn("robot_body_quat_w")
-body_lin_vel_w = _make_body_obs_fn("robot_body_lin_vel_w")
-body_ang_vel_w = _make_body_obs_fn("robot_body_ang_vel_w")
 
 
 def motion_command_window(
@@ -172,45 +148,7 @@ def gencoord_env_cfg(play: bool = False) -> ManagerBasedRlEnvCfg:
 
   cfg.rewards.pop("self_collisions", None)
   cfg.rewards["joint_limit"].weight = -2.0
-  # cfg.rewards.pop("motion_global_root_pos", None)
-  # cfg.rewards.pop("motion_global_root_ori", None)
 
   cfg.terminations.pop("ee_body_pos", None)
-
-  return cfg
-
-
-def maxcoord_env_cfg(play: bool = False) -> ManagerBasedRlEnvCfg:
-  """Create maximal-coordinate world model environment configuration.
-
-  Extends the base gencoord_env_cfg by replacing the full_state observation group
-  with its per-body maximal coordinate version.
-  """
-  cfg = gencoord_env_cfg(play=play)
-
-  # Override full state: per-body maximal coordinates
-  # Layout: [body_pos(B*3), body_quat(B*4), body_lin_vel(B*3), body_ang_vel(B*3)]
-  cfg.observations["full_state"] = ObservationGroupCfg(
-    terms={
-      "body_pos_w": ObservationTermCfg(
-        func=body_pos_w,
-        params={"command_name": "motion"},
-      ),
-      "body_quat_w": ObservationTermCfg(
-        func=body_quat_w,
-        params={"command_name": "motion"},
-      ),
-      "body_lin_vel_w": ObservationTermCfg(
-        func=body_lin_vel_w,
-        params={"command_name": "motion"},
-      ),
-      "body_ang_vel_w": ObservationTermCfg(
-        func=body_ang_vel_w,
-        params={"command_name": "motion"},
-      ),
-    },
-    concatenate_terms=True,
-    enable_corruption=False,
-  )
 
   return cfg

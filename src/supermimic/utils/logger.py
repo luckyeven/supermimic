@@ -5,12 +5,10 @@ import time
 from collections import deque
 
 import torch
-import wandb
 
 
 class Logger:
-  """Episode statistics of the real env, logged as one W&B row and one console
-  block per log call."""
+  """Print real environment statistics alongside each batch of training metrics."""
 
   def __init__(
     self,
@@ -167,17 +165,6 @@ class Logger:
       torch.stack([loss_dict[k] for k in on_device]).tolist() if on_device else []
     )
     losses = {**loss_dict, **dict(zip(on_device, values, strict=True))}
-    row = losses | {
-      "Perf/total_fps": fps,
-      "Perf/collection_time": collect_time,
-      "Perf/wm_learning_time": wm_learn_time,
-      "Perf/policy_learning_time": policy_learn_time,
-    }
-    if len(self.rewbuffer) > 0:
-      row["Train/mean_reward"] = statistics.mean(self.rewbuffer)
-      row["Train/mean_episode_length"] = statistics.mean(self.lenbuffer)
-    row |= {k if "/" in k else f"Episode/{k}": v for k, v in extras.items()}
-    wandb.log(row, step=it)
     print(
       self._build_console_log(
         it,

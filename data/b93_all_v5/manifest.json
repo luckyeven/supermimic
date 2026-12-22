@@ -1,0 +1,1318 @@
+{
+  "model": "XuanDun B93",
+  "fps": 50,
+  "joint_names": [
+    "left_hip_pitch",
+    "left_hip_roll",
+    "left_hip_yaw",
+    "left_knee_pitch",
+    "left_ankle_pitch",
+    "left_ankle_roll",
+    "right_hip_pitch",
+    "right_hip_roll",
+    "right_hip_yaw",
+    "right_knee_pitch",
+    "right_ankle_pitch",
+    "right_ankle_roll",
+    "waist_yaw",
+    "waist_roll",
+    "waist_pitch",
+    "left_shoulder_pitch",
+    "left_shoulder_roll",
+    "left_shoulder_yaw",
+    "left_elbow_yaw",
+    "left_wrist_roll",
+    "left_wrist_pitch",
+    "left_wrist_yaw",
+    "right_shoulder_pitch",
+    "right_shoulder_roll",
+    "right_shoulder_yaw",
+    "right_elbow_yaw",
+    "right_wrist_roll",
+    "right_wrist_pitch",
+    "right_wrist_yaw",
+    "neck_yaw",
+    "neck_pitch"
+  ],
+  "source_sha256": {
+    "assets/xuandun_b93_v4/xuandun_b93.xml": "4e3c807f5fa596f9963fa6081cceb274d6c8f4f37d309ec0cde740bdf01d73d2",
+    "assets/xuandun_b93_v4/config/joints.json": "0725878df27e9d4a003ea954fdcceeeb15eac65ae8f712d5cf3c115192364876",
+    "assets/xuandun_b93_v4/joint_parameters.csv": "15ed6ff9a44f29c55162819b8585333b2a4ce27d4911bd615e9f35283ccb4830"
+  },
+  "clips": [
+    {
+      "file": "walk.npz",
+      "id": "walk",
+      "group": "walk",
+      "frames": 673,
+      "duration_s": 13.44,
+      "max_velocity_fraction": 0.8793506479114672,
+      "max_step_m": 0.01783271783828116,
+      "max_rotation_step_deg": 0.6357891010057386,
+      "max_ground_adjustment_mm": 0.022205270093595894,
+      "max_grounded_gap_mm": 6.343078086737397e-05,
+      "airborne_frames": 0,
+      "start_end_z_m": [
+        1.0154418404700403,
+        1.0154418404700405
+      ],
+      "sha256": "bfa31f6536121fa2211c459e72f381c26f2f028b5e3f41b05216f24f495636ae",
+      "cycles": 12,
+      "speed_m_s": 0.84,
+      "self_overlap_frames": 0
+    },
+    {
+      "file": "boxing-straight.npz",
+      "id": "boxing-straight",
+      "group": "fight",
+      "frames": 95,
+      "duration_s": 1.88,
+      "max_velocity_fraction": 0.9367636320888615,
+      "max_step_m": 0.020170575809652192,
+      "max_rotation_step_deg": 3.431348385781018,
+      "max_ground_adjustment_mm": 1.0430704509882407,
+      "max_grounded_gap_mm": 3.3907853707985935e-05,
+      "airborne_frames": 0,
+      "start_end_z_m": [
+        0.9690000324733316,
+        0.9690000324733313
+      ],
+      "sha256": "6171239255e9ccbee75e76334c2967e23b255dc4e2648734b0a61ccba6b8b892",
+      "title": "踏进双直拳",
+      "self_overlap_frames": 0
+    },
+    {
+      "file": "boxing-weave.npz",
+      "id": "boxing-weave",
+      "group": "fight",
+      "frames": 177,
+      "duration_s": 3.52,
+      "max_velocity_fraction": 0.939674658713121,
+      "max_step_m": 0.021311850126337396,
+      "max_rotation_step_deg": 3.5416535354448424,
+      "max_ground_adjustment_mm": 1.0446161429422804,
+      "max_grounded_gap_mm": 3.8063638664598276e-05,
+      "airborne_frames": 0,
+      "start_end_z_m": [
+        0.9690000066557328,
+        0.9690000066557325
+      ],
+      "sha256": "36d8b665399e7550a45ac6d52fe92e3454afc809d94b08bd9aa27c9f6eb20f02",
+      "title": "撤步摇闪反击",
+      "self_overlap_frames": 0
+    },
+    {
+      "file": "boxing-arc.npz",
+      "id": "boxing-arc",
+      "group": "fight",
+      "frames": 101,
+      "duration_s": 2.0,
+      "max_velocity_fraction": 0.9410043827080363,
+      "max_step_m": 0.018255638909693814,
+      "max_rotation_step_deg": 3.442959992292776,
+      "max_ground_adjustment_mm": 1.044102084962974,
+      "max_grounded_gap_mm": 3.4823829132835105e-05,
+      "airborne_frames": 0,
+      "start_end_z_m": [
+        0.9690000066557328,
+        0.9690000066557325
+      ],
+      "sha256": "e3bf4721ba2661e86e5f7c8ba21d3fed1265dfdf8c9125f80df301262568e68e",
+      "title": "左移摆拳上勾",
+      "self_overlap_frames": 0
+    },
+    {
+      "file": "boxing-double.npz",
+      "id": "boxing-double",
+      "group": "fight",
+      "frames": 145,
+      "duration_s": 2.88,
+      "max_velocity_fraction": 0.9675123468768557,
+      "max_step_m": 0.02295502539364195,
+      "max_rotation_step_deg": 3.477665360825418,
+      "max_ground_adjustment_mm": 1.044644741189934,
+      "max_grounded_gap_mm": 3.7852578456225305e-05,
+      "airborne_frames": 0,
+      "start_end_z_m": [
+        0.9690000324733316,
+        0.9690020506055773
+      ],
+      "sha256": "b7d1d3ebd3fff55735d208fb202688dd80ccf753b478e8634a5d688725aa7794",
+      "title": "进退三连击",
+      "self_overlap_frames": 0
+    },
+    {
+      "file": "boxing-counter.npz",
+      "id": "boxing-counter",
+      "group": "fight",
+      "frames": 130,
+      "duration_s": 2.58,
+      "max_velocity_fraction": 0.9488399188056318,
+      "max_step_m": 0.01687895291023022,
+      "max_rotation_step_deg": 3.52162452747661,
+      "max_ground_adjustment_mm": 1.044440216187336,
+      "max_grounded_gap_mm": 4.1208769365613795e-05,
+      "airborne_frames": 0,
+      "start_end_z_m": [
+        0.9690000066557328,
+        0.9690000066557325
+      ],
+      "sha256": "87bf3b38b753aae08780a2b9343d088c1c4f6941aba375319170816876579a51",
+      "title": "右移上勾双摆",
+      "self_overlap_frames": 0
+    },
+    {
+      "file": "boxing-rally.npz",
+      "id": "boxing-rally",
+      "group": "fight",
+      "frames": 202,
+      "duration_s": 4.02,
+      "max_velocity_fraction": 0.957846490836426,
+      "max_step_m": 0.018522375482461387,
+      "max_rotation_step_deg": 3.5288223336238995,
+      "max_ground_adjustment_mm": 1.044644514562737,
+      "max_grounded_gap_mm": 4.8576595141312795e-05,
+      "airborne_frames": 0,
+      "start_end_z_m": [
+        0.9690000066557328,
+        0.9690020561226458
+      ],
+      "sha256": "9c8cecc1180ae5ebd132ce2c8b70e630cb3ad0dccb13e032458360ae89444799",
+      "title": "变向五连拳",
+      "self_overlap_frames": 0
+    },
+    {
+      "file": "kick-switch.npz",
+      "id": "kick-switch",
+      "group": "fight",
+      "frames": 128,
+      "duration_s": 2.54,
+      "max_velocity_fraction": 0.9351098156178291,
+      "max_step_m": 0.059824630791549545,
+      "max_rotation_step_deg": 3.5009463059279913,
+      "max_ground_adjustment_mm": 1.0416003684202702,
+      "max_grounded_gap_mm": 3.4943840838269624e-05,
+      "airborne_frames": 30,
+      "start_end_z_m": [
+        0.9730000086994908,
+        0.972999992769352
+      ],
+      "sha256": "5c9e0e9b328026cbcc08f5569f5270736bd4266ed06e8a273c47abf1c63805c4",
+      "title": "空中换腿踢",
+      "self_overlap_frames": 0
+    },
+    {
+      "file": "rise-front.npz",
+      "id": "rise-front",
+      "group": "rise",
+      "title": "俯卧撑起",
+      "frames": 386,
+      "duration_s": 7.7,
+      "velocity_source": "finite_difference",
+      "max_velocity_fraction": 0.7575097922866763,
+      "overspeed_fractions": {},
+      "joint_limit_excess_rad": {},
+      "max_step_m": 0.021092514883296633,
+      "max_rotation_step_deg": 3.794887770029744,
+      "max_ground_adjustment_mm": 0.0,
+      "ground_gap_mm": [
+        -6.396521910756459e-05,
+        5.949934177296168e-05
+      ],
+      "last_half_second_max_abs_sole_gap_mm": [
+        5.419644733602874e-05,
+        5.419644733602874e-05
+      ],
+      "start_end_z_m": [
+        0.10122957002351621,
+        1.0533886895108897
+      ],
+      "sha256": "5ee796c5bed080ec1325a702f152831449c86ca4ed55e5f4ae0475a87d3df9a7",
+      "offset": 0,
+      "events": {
+        "0": "俯卧准备",
+        "15": "双手和脚尖撑地",
+        "48": "手脚合力提髋",
+        "84": "屈臂蓄力",
+        "103": "蹬地提髋",
+        "113": "双脚前收",
+        "145": "全掌落地",
+        "154": "四点停稳",
+        "201": "双手撑地移重心",
+        "229": "双手离地抬胸",
+        "240": "蹬地起身",
+        "296": "伸膝展髋",
+        "372": "站稳"
+      },
+      "contacts": {
+        "both_hands_braced_frames": [
+          51,
+          226
+        ],
+        "both_feet_clear_frames": [
+          114,
+          144
+        ],
+        "both_feet_flat_from": 145,
+        "peak_foot_clearance_m": 0.05915219862555679,
+        "max_planted_pad_xy_range_m": 2.179485968645256e-07,
+        "hand_contact_after_landing_s": 1.64
+      },
+      "hard_knee_shells": {
+        "left_knee_pitch": {
+          "frames": 386,
+          "peak_deg": 134.0,
+          "intersecting_frames": 161,
+          "first_frame_zero_based": 130,
+          "last_frame_zero_based": 290,
+          "transition_bracket_deg": [
+            94.685302734375,
+            94.685546875
+          ]
+        },
+        "right_knee_pitch": {
+          "frames": 386,
+          "peak_deg": 134.0,
+          "intersecting_frames": 161,
+          "first_frame_zero_based": 130,
+          "last_frame_zero_based": 290,
+          "transition_bracket_deg": [
+            94.683349609375,
+            94.68359375
+          ]
+        }
+      },
+      "preview_effort_screen": {
+        "contact_no_solution": 43,
+        "effort_exceeded": 102,
+        "peak_post_release_ratio": 1.6410044112592306,
+        "note": "5mm corner tolerance, friction pyramid mu=0.9. Necessary only. No soft tissue model or contact velocity constraints."
+      },
+      "self_overlap_frames": 0
+    },
+    {
+      "file": "rise-right.npz",
+      "id": "rise-right",
+      "group": "rise",
+      "title": "仰卧右翻起身",
+      "frames": 534,
+      "duration_s": 10.66,
+      "velocity_source": "finite_difference",
+      "max_velocity_fraction": 0.837578969114609,
+      "overspeed_fractions": {},
+      "joint_limit_excess_rad": {},
+      "max_step_m": 0.021092514883296633,
+      "max_rotation_step_deg": 3.794887770029744,
+      "max_ground_adjustment_mm": 0.0,
+      "ground_gap_mm": [
+        -7.741522203841278e-05,
+        8.727780988204703e-05
+      ],
+      "last_half_second_max_abs_sole_gap_mm": [
+        5.419644733602874e-05,
+        5.419644733602874e-05
+      ],
+      "start_end_z_m": [
+        0.17124166004433944,
+        1.0533886895108897
+      ],
+      "sha256": "b5f7337335e8e29a903d1ee5af69a4d3a64e23cd85b7c7a37e7fa66592acc0ef",
+      "offset": 148,
+      "events": {
+        "0": "仰卧准备",
+        "18": "屈膝引导",
+        "50": "向右翻身",
+        "107": "翻至俯卧",
+        "148": "俯卧准备",
+        "163": "双手和脚尖撑地",
+        "196": "手脚合力提髋",
+        "232": "屈臂蓄力",
+        "251": "蹬地提髋",
+        "261": "双脚前收",
+        "293": "全掌落地",
+        "302": "四点停稳",
+        "349": "双手撑地移重心",
+        "377": "双手离地抬胸",
+        "388": "蹬地起身",
+        "444": "伸膝展髋",
+        "520": "站稳"
+      },
+      "contacts": {
+        "both_hands_braced_frames": [
+          199,
+          374
+        ],
+        "both_feet_clear_frames": [
+          262,
+          292
+        ],
+        "both_feet_flat_from": 293,
+        "peak_foot_clearance_m": 0.05915219862555679,
+        "max_planted_pad_xy_range_m": 2.2392627380130037e-07,
+        "hand_contact_after_landing_s": 1.64
+      },
+      "hard_knee_shells": {
+        "left_knee_pitch": {
+          "frames": 534,
+          "peak_deg": 134.0,
+          "intersecting_frames": 161,
+          "first_frame_zero_based": 278,
+          "last_frame_zero_based": 438,
+          "transition_bracket_deg": [
+            94.685302734375,
+            94.685546875
+          ]
+        },
+        "right_knee_pitch": {
+          "frames": 534,
+          "peak_deg": 134.0,
+          "intersecting_frames": 161,
+          "first_frame_zero_based": 278,
+          "last_frame_zero_based": 438,
+          "transition_bracket_deg": [
+            94.683349609375,
+            94.68359375
+          ]
+        }
+      },
+      "preview_effort_screen": {
+        "contact_no_solution": 144,
+        "effort_exceeded": 137,
+        "peak_post_release_ratio": 1.6410044112592306,
+        "note": "5mm corner tolerance, friction pyramid mu=0.9. Necessary only. No soft tissue model or contact velocity constraints."
+      },
+      "self_overlap_frames": 0
+    },
+    {
+      "file": "rise-left.npz",
+      "id": "rise-left",
+      "group": "rise",
+      "title": "仰卧左翻起身",
+      "frames": 534,
+      "duration_s": 10.66,
+      "velocity_source": "finite_difference",
+      "max_velocity_fraction": 0.8375762202595102,
+      "overspeed_fractions": {},
+      "joint_limit_excess_rad": {},
+      "max_step_m": 0.021092514883296633,
+      "max_rotation_step_deg": 3.794887770029744,
+      "max_ground_adjustment_mm": 0.0,
+      "ground_gap_mm": [
+        -6.396521910756459e-05,
+        7.401425762554315e-05
+      ],
+      "last_half_second_max_abs_sole_gap_mm": [
+        5.419644733602874e-05,
+        5.419644733602874e-05
+      ],
+      "start_end_z_m": [
+        0.17124158084932256,
+        1.0533886895108897
+      ],
+      "sha256": "98adba743fe325fda50236feddeaa25581eec8efc3ec7ac945eb3e28c70a4a1a",
+      "offset": 148,
+      "events": {
+        "0": "仰卧准备",
+        "18": "屈膝引导",
+        "50": "向左翻身",
+        "107": "翻至俯卧",
+        "148": "俯卧准备",
+        "163": "双手和脚尖撑地",
+        "196": "手脚合力提髋",
+        "232": "屈臂蓄力",
+        "251": "蹬地提髋",
+        "261": "双脚前收",
+        "293": "全掌落地",
+        "302": "四点停稳",
+        "349": "双手撑地移重心",
+        "377": "双手离地抬胸",
+        "388": "蹬地起身",
+        "444": "伸膝展髋",
+        "520": "站稳"
+      },
+      "contacts": {
+        "both_hands_braced_frames": [
+          199,
+          374
+        ],
+        "both_feet_clear_frames": [
+          262,
+          292
+        ],
+        "both_feet_flat_from": 293,
+        "peak_foot_clearance_m": 0.05915219862555679,
+        "max_planted_pad_xy_range_m": 2.179485968922812e-07,
+        "hand_contact_after_landing_s": 1.64
+      },
+      "hard_knee_shells": {
+        "left_knee_pitch": {
+          "frames": 534,
+          "peak_deg": 134.0,
+          "intersecting_frames": 161,
+          "first_frame_zero_based": 278,
+          "last_frame_zero_based": 438,
+          "transition_bracket_deg": [
+            94.685302734375,
+            94.685546875
+          ]
+        },
+        "right_knee_pitch": {
+          "frames": 534,
+          "peak_deg": 134.0,
+          "intersecting_frames": 161,
+          "first_frame_zero_based": 278,
+          "last_frame_zero_based": 438,
+          "transition_bracket_deg": [
+            94.683349609375,
+            94.68359375
+          ]
+        }
+      },
+      "preview_effort_screen": {
+        "contact_no_solution": 143,
+        "effort_exceeded": 139,
+        "peak_post_release_ratio": 1.6410044112592306,
+        "note": "5mm corner tolerance, friction pyramid mu=0.9. Necessary only. No soft tissue model or contact velocity constraints."
+      },
+      "self_overlap_frames": 0
+    },
+    {
+      "file": "run.npz",
+      "id": "run",
+      "group": "run",
+      "frames": 481,
+      "duration_s": 9.6,
+      "max_velocity_fraction": 0.8949967217502706,
+      "max_step_m": 0.031756953806951704,
+      "max_rotation_step_deg": 1.1364895002218638,
+      "max_ground_adjustment_mm": 0.17568207075335102,
+      "max_grounded_gap_mm": 5.5458977835445844e-05,
+      "airborne_frames": 72,
+      "start_end_z_m": [
+        1.0172680780567234,
+        1.0172680780567236
+      ],
+      "sha256": "0d711dbc738698700526ee5d6fafd51596bb6caf46e12cb0f059efad200e6115",
+      "title": "向前跑步",
+      "cycles": 12,
+      "speed_m_s": 1.55,
+      "self_overlap_frames": 0,
+      "visible_flight_samples": 72,
+      "max_air_gap_m": 0.009380589548778673
+    },
+    {
+      "file": "shield.npz",
+      "id": "shield",
+      "group": "patrol",
+      "frames": 126,
+      "duration_s": 2.5,
+      "max_velocity_fraction": 0.16558773327287918,
+      "max_step_m": 0.002867852180351238,
+      "max_rotation_step_deg": 0.04053501315500055,
+      "max_ground_adjustment_mm": 3.369216017290455e-08,
+      "max_grounded_gap_mm": 5.134318544104677e-05,
+      "airborne_frames": 0,
+      "start_end_z_m": [
+        0.883499999998968,
+        1.024999999966362
+      ],
+      "sha256": "e063e29b5526854a1a56fa150da0f27584bb44f2251504f1c693a01ea1f15e2b",
+      "title": "举盾姿态",
+      "prop_simulated": false,
+      "self_overlap_frames": 0
+    },
+    {
+      "file": "show-spin.npz",
+      "id": "show-spin",
+      "group": "fight",
+      "frames": 200,
+      "duration_s": 3.98,
+      "max_velocity_fraction": 0.977672367103736,
+      "max_step_m": 0.09479536815692176,
+      "max_rotation_step_deg": 17.27384647790845,
+      "max_ground_adjustment_mm": 1.6813396925995805,
+      "max_grounded_gap_mm": 4.817395733800606e-05,
+      "airborne_frames": 70,
+      "start_end_z_m": [
+        0.9629999926128819,
+        0.9749999926290269
+      ],
+      "sha256": "82ccb5fe16ec93e968693de204c4e06986bcf5ac92dc251811e5c0bfc5b69bd9",
+      "title": "助跑蓄力回旋踢",
+      "originally_display_only": true,
+      "source_flights": [
+        [
+          21,
+          29
+        ],
+        [
+          38,
+          48
+        ],
+        [
+          56,
+          66
+        ],
+        [
+          74,
+          84
+        ],
+        [
+          97,
+          140
+        ]
+      ],
+      "self_overlap_frames": 0,
+      "visible_flight_samples": 70,
+      "max_air_gap_m": 0.6699014851876638
+    },
+    {
+      "file": "show-shoulder.npz",
+      "id": "show-shoulder",
+      "group": "fight",
+      "frames": 146,
+      "duration_s": 2.9,
+      "max_velocity_fraction": 0.8495373228952985,
+      "max_step_m": 0.043741982550378006,
+      "max_rotation_step_deg": 2.34047373316467,
+      "max_ground_adjustment_mm": 1.2253592493159478,
+      "max_grounded_gap_mm": 4.020652085226506e-05,
+      "airborne_frames": 21,
+      "start_end_z_m": [
+        0.9729999925877749,
+        0.9729999925435457
+      ],
+      "sha256": "2714827e78b22993e6165537fd5f27ada8fc040838d0af569d45ccae92e103dc",
+      "title": "蛮牛冲撞",
+      "originally_display_only": true,
+      "source_flights": [
+        [
+          34,
+          38
+        ],
+        [
+          49,
+          52
+        ],
+        [
+          62,
+          65
+        ],
+        [
+          75,
+          78
+        ],
+        [
+          88,
+          91
+        ],
+        [
+          101,
+          104
+        ],
+        [
+          114,
+          117
+        ],
+        [
+          129,
+          131
+        ]
+      ],
+      "self_overlap_frames": 0
+    },
+    {
+      "file": "show-charge.npz",
+      "id": "show-charge",
+      "group": "fight",
+      "frames": 282,
+      "duration_s": 5.62,
+      "max_velocity_fraction": 0.9139442036011882,
+      "max_step_m": 0.044012549314802314,
+      "max_rotation_step_deg": 2.3514016188482283,
+      "max_ground_adjustment_mm": 1.0441035691524831,
+      "max_grounded_gap_mm": 4.386221902699661e-05,
+      "airborne_frames": 20,
+      "start_end_z_m": [
+        0.9729999925877749,
+        0.9729999926185038
+      ],
+      "sha256": "1ed6aa26c88f1125579a8d6fab68ba6e5c4d5034709705855a42cf19b18bd3a3",
+      "title": "连续蛮牛冲撞",
+      "originally_display_only": true,
+      "source_flights": [
+        [
+          34,
+          38
+        ],
+        [
+          49,
+          52
+        ],
+        [
+          62,
+          65
+        ],
+        [
+          75,
+          78
+        ],
+        [
+          88,
+          91
+        ],
+        [
+          101,
+          104
+        ],
+        [
+          114,
+          117
+        ],
+        [
+          129,
+          131
+        ]
+      ],
+      "self_overlap_frames": 0
+    },
+    {
+      "file": "flow-combo.npz",
+      "id": "flow-combo",
+      "group": "fight",
+      "frames": 908,
+      "duration_s": 18.14,
+      "max_velocity_fraction": 0.9680782280495913,
+      "max_step_m": 0.059537350425620764,
+      "max_rotation_step_deg": 3.5835517727814814,
+      "max_ground_adjustment_mm": 1.0445396550726929,
+      "max_grounded_gap_mm": 5.589812276420025e-05,
+      "airborne_frames": 30,
+      "start_end_z_m": [
+        0.9690000324733314,
+        0.9729999927693519
+      ],
+      "sha256": "5844b12f814f7611385ba12f19ad4359a170ac8535088b0748a17168570d3a42",
+      "title": "拳腿连贯演示",
+      "originally_display_only": false,
+      "source_flights": [
+        [
+          988,
+          1024
+        ]
+      ],
+      "self_overlap_frames": 0
+    },
+    {
+      "file": "show-body.npz",
+      "id": "show-body",
+      "group": "fight",
+      "frames": 170,
+      "duration_s": 3.38,
+      "max_velocity_fraction": 0.8909603980909065,
+      "max_step_m": 0.01613627869529503,
+      "max_rotation_step_deg": 2.9104037872937187,
+      "max_ground_adjustment_mm": 0.0926948476011871,
+      "max_grounded_gap_mm": 4.230532937073844e-05,
+      "airborne_frames": 0,
+      "start_end_z_m": [
+        0.9699999926595756,
+        0.9699999926595754
+      ],
+      "sha256": "7f0276ed5a5950c1badb873954cc2d48ff7b85f8c8d1c0edcfe31bd907f8572a",
+      "title": "左右交替腹部勾拳",
+      "originally_display_only": true,
+      "source_flights": [],
+      "self_overlap_frames": 0
+    },
+    {
+      "file": "patrol-stop.npz",
+      "id": "patrol-stop",
+      "group": "patrol",
+      "frames": 276,
+      "duration_s": 5.5,
+      "max_velocity_fraction": 0.2920941213022139,
+      "max_step_m": 0.0010448427574684849,
+      "max_rotation_step_deg": 0.4084839999999961,
+      "max_ground_adjustment_mm": 0.0008281314643884471,
+      "max_grounded_gap_mm": 6.187236218941489e-05,
+      "airborne_frames": 0,
+      "start_end_z_m": [
+        1.031000000520838,
+        1.031000000520838
+      ],
+      "sha256": "829f5ee98cb5f4a81677042a75e5297ed2a8bf777590a76e00f5e5ef99519e89",
+      "title": "巡查示停",
+      "originally_display_only": false,
+      "source_flights": [],
+      "self_overlap_frames": 0
+    },
+    {
+      "file": "patrol-low.npz",
+      "id": "patrol-low",
+      "group": "patrol",
+      "frames": 281,
+      "duration_s": 5.6,
+      "max_velocity_fraction": 0.1818961195948828,
+      "max_step_m": 0.0029125964540887284,
+      "max_rotation_step_deg": 0.22162284044440955,
+      "max_ground_adjustment_mm": 0.004019745792792177,
+      "max_grounded_gap_mm": 6.64768330200724e-05,
+      "airborne_frames": 0,
+      "start_end_z_m": [
+        1.0310000156560384,
+        1.0310000156560384
+      ],
+      "sha256": "0c1adbc0bf1ee820f8d5e7c5700449a8ef3c50ff82b50aaf2a1c5d55f0e17693",
+      "title": "低位警戒",
+      "originally_display_only": false,
+      "source_flights": [],
+      "self_overlap_frames": 0
+    },
+    {
+      "file": "patrol-guide.npz",
+      "id": "patrol-guide",
+      "group": "patrol",
+      "frames": 264,
+      "duration_s": 5.26,
+      "max_velocity_fraction": 0.26952851386320426,
+      "max_step_m": 0.0009595578279096447,
+      "max_rotation_step_deg": 0.23972718631178624,
+      "max_ground_adjustment_mm": 0.0005163471645452597,
+      "max_grounded_gap_mm": 6.444480249358925e-05,
+      "airborne_frames": 0,
+      "start_end_z_m": [
+        1.031000000520838,
+        1.031000000520838
+      ],
+      "sha256": "0ff483adb3dd91f2fa32a27c1192395c3b2034c69077d5c47cc39cc9d06bb9e1",
+      "title": "引导通行",
+      "originally_display_only": false,
+      "source_flights": [],
+      "self_overlap_frames": 0
+    },
+    {
+      "file": "dive-front.npz",
+      "id": "dive-front",
+      "group": "dive",
+      "frames": 141,
+      "duration_s": 2.8,
+      "max_velocity_fraction": 0.897644805064232,
+      "max_step_m": 0.06795753721613303,
+      "max_rotation_step_deg": 4.052111928571445,
+      "max_ground_adjustment_mm": 17.263120783199636,
+      "max_grounded_gap_mm": 5.5051683486156966e-05,
+      "airborne_frames": 12,
+      "start_end_z_m": [
+        1.0276184650150915,
+        0.14647074276785638
+      ],
+      "sha256": "4eadd5e6b3b670a0039512712978602c91430513609e12204ad10630c5184ca6",
+      "title": "前扑缓冲",
+      "originally_display_only": false,
+      "source_flights": [
+        [
+          86,
+          101
+        ]
+      ],
+      "self_overlap_frames": 0
+    },
+    {
+      "file": "dive-turn.npz",
+      "id": "dive-turn",
+      "group": "dive",
+      "frames": 236,
+      "duration_s": 4.7,
+      "max_velocity_fraction": 0.9004389785354412,
+      "max_step_m": 0.06784012985488282,
+      "max_rotation_step_deg": 4.075712382978659,
+      "max_ground_adjustment_mm": 17.243590861223456,
+      "max_grounded_gap_mm": 6.397066957403164e-05,
+      "airborne_frames": 12,
+      "start_end_z_m": [
+        1.0276406992567297,
+        0.14647074276785638
+      ],
+      "sha256": "3629416acd7093244b59874e57133a06928649d5c719092a69beedcb4aaf79e2",
+      "title": "转身后扑",
+      "originally_display_only": false,
+      "source_flights": [
+        [
+          200,
+          215
+        ]
+      ],
+      "self_overlap_frames": 0
+    },
+    {
+      "file": "dive-back.npz",
+      "id": "dive-back",
+      "group": "dive",
+      "frames": 148,
+      "duration_s": 2.94,
+      "max_velocity_fraction": 0.7133335732675151,
+      "max_step_m": 0.039829427767412065,
+      "max_rotation_step_deg": 2.3712239455782043,
+      "max_ground_adjustment_mm": 38.768914512567946,
+      "max_grounded_gap_mm": 5.805120617367876e-05,
+      "airborne_frames": 0,
+      "start_end_z_m": [
+        1.0276184650150915,
+        0.16728808885456647
+      ],
+      "sha256": "ae27a5b73b96f4316975800408d21fad6936d6db75aba6ec09508fcbdef18976",
+      "title": "向后倒地",
+      "originally_display_only": false,
+      "source_flights": [],
+      "self_overlap_frames": 0
+    },
+    {
+      "id": "D01",
+      "title": "横移律动",
+      "group": "dance",
+      "frames": 717,
+      "duration_s": 14.32,
+      "sha256": "a610ab0b8e3d990da2d87b62713685d70eed07f8dcdac399ee61457d55ab0034",
+      "file": "D01.npz",
+      "max_velocity_fraction": 0.517061921324198,
+      "max_grounded_gap_mm": 8.853870285541188e-05
+    },
+    {
+      "id": "D02",
+      "title": "进退锁舞",
+      "group": "dance",
+      "frames": 733,
+      "duration_s": 14.64,
+      "sha256": "d1936a729d02a4f693462e7a6da21d8cbc644239fdc3adf23582ebbe99edad74",
+      "file": "D02.npz",
+      "max_velocity_fraction": 0.7411788236582133,
+      "max_grounded_gap_mm": 9.076507146484752e-05
+    },
+    {
+      "id": "D03",
+      "title": "转身波浪",
+      "group": "dance",
+      "frames": 733,
+      "duration_s": 14.64,
+      "sha256": "5c46fae8ffe28822df6ba602b09160dd05991bf43715bb59da4e991c26ccb6cc",
+      "file": "D03.npz",
+      "max_velocity_fraction": 0.49710259074960517,
+      "max_grounded_gap_mm": 8.842619115493472e-05
+    },
+    {
+      "id": "D04",
+      "title": "斜步复古舞",
+      "group": "dance",
+      "frames": 717,
+      "duration_s": 14.32,
+      "sha256": "a4bbf8ccd734a4b14eac10c660147f7333680424dc2fee89ac9151dcf5c5aab7",
+      "file": "D04.npz",
+      "max_velocity_fraction": 0.548531945281376,
+      "max_grounded_gap_mm": 8.751638507203258e-05
+    },
+    {
+      "id": "D05",
+      "title": "云手绕步",
+      "group": "dance",
+      "frames": 744,
+      "duration_s": 14.86,
+      "sha256": "d7fb876f8d3787260948115325ac2165ac4abefa93b0030cec45ad90f92b01fb",
+      "file": "D05.npz",
+      "max_velocity_fraction": 0.6007566961499485,
+      "max_grounded_gap_mm": 8.971598846989337e-05
+    },
+    {
+      "id": "D06",
+      "title": "转场谢幕",
+      "group": "dance",
+      "frames": 693,
+      "duration_s": 13.84,
+      "sha256": "ebe22ae1d90f1ba941d86c32d875f2fd1a925a21040e6c5a632e21dfb233bacc",
+      "file": "D06.npz",
+      "max_velocity_fraction": 0.6837700854092611,
+      "max_grounded_gap_mm": 9.152800890550178e-05
+    },
+    {
+      "id": "L01",
+      "title": "前行",
+      "group": "locomotion",
+      "frames": 434,
+      "duration_s": 8.66,
+      "sha256": "80d3459d502c88144e4fbb32e0932dbbc334e37c6e6f1c9398600bcd83fb3021",
+      "file": "L01.npz",
+      "max_velocity_fraction": 0.666225624225307,
+      "max_grounded_gap_mm": 8.773448059110761e-05
+    },
+    {
+      "id": "L02",
+      "title": "后退",
+      "group": "locomotion",
+      "frames": 434,
+      "duration_s": 8.66,
+      "sha256": "cc23f06f5729c75b548ba6c02950148332ecfa85c966ddb0f1c4b3c6919b776e",
+      "file": "L02.npz",
+      "max_velocity_fraction": 0.6751847507738682,
+      "max_grounded_gap_mm": 8.878894081857519e-05
+    },
+    {
+      "id": "L03",
+      "title": "左移",
+      "group": "locomotion",
+      "frames": 477,
+      "duration_s": 9.52,
+      "sha256": "8f6385bb124a2fbf4c5a799763617d0376457934b757aec90d12524d6a6cb871",
+      "file": "L03.npz",
+      "max_velocity_fraction": 0.37416819774453053,
+      "max_grounded_gap_mm": 8.863836996331198e-05
+    },
+    {
+      "id": "L04",
+      "title": "右移",
+      "group": "locomotion",
+      "frames": 477,
+      "duration_s": 9.52,
+      "sha256": "0ed764e1e690d8551229224bd237b590efaf63bd5c2b136764ea0d3a594ba4c8",
+      "file": "L04.npz",
+      "max_velocity_fraction": 0.36154230847254654,
+      "max_grounded_gap_mm": 8.925251788853561e-05
+    },
+    {
+      "id": "L05",
+      "title": "左前斜行",
+      "group": "locomotion",
+      "frames": 477,
+      "duration_s": 9.52,
+      "sha256": "55a437f9016230459d235217d3c61a82223e785508428f36adf558d2b4b3e5ab",
+      "file": "L05.npz",
+      "max_velocity_fraction": 0.41055128736084984,
+      "max_grounded_gap_mm": 8.968897563261385e-05
+    },
+    {
+      "id": "L06",
+      "title": "右前斜行",
+      "group": "locomotion",
+      "frames": 477,
+      "duration_s": 9.52,
+      "sha256": "58db1da7514e4e4f3cb67b6e0c0a28a724c882609d5ce4b284b5433d57f5b3d5",
+      "file": "L06.npz",
+      "max_velocity_fraction": 0.3972618262382514,
+      "max_grounded_gap_mm": 9.128124918694053e-05
+    },
+    {
+      "id": "L07",
+      "title": "左后斜行",
+      "group": "locomotion",
+      "frames": 477,
+      "duration_s": 9.52,
+      "sha256": "0627d12c6a4993d324afa4b19e37ef2070f2d57a77a4378b99a62aee4c32d872",
+      "file": "L07.npz",
+      "max_velocity_fraction": 0.5081379157442304,
+      "max_grounded_gap_mm": 9.031362957663547e-05
+    },
+    {
+      "id": "L08",
+      "title": "右后斜行",
+      "group": "locomotion",
+      "frames": 477,
+      "duration_s": 9.52,
+      "sha256": "4423b213f0bc7f19fe4a80e6c899313f575223e0c98538bc33a7a106b73aa75c",
+      "file": "L08.npz",
+      "max_velocity_fraction": 0.47791984991644165,
+      "max_grounded_gap_mm": 9.042828437531153e-05
+    },
+    {
+      "id": "L09",
+      "title": "向左转 90°",
+      "group": "locomotion",
+      "frames": 406,
+      "duration_s": 8.1,
+      "sha256": "e93194a083d0b8dac9f972160110f4284d9eeb3a08a327769f985ec4836521aa",
+      "file": "L09.npz",
+      "max_velocity_fraction": 0.35069511429692,
+      "max_grounded_gap_mm": 9.254485652549632e-05
+    },
+    {
+      "id": "L10",
+      "title": "向右转 90°",
+      "group": "locomotion",
+      "frames": 406,
+      "duration_s": 8.1,
+      "sha256": "d68ac9d67ddeb714bf7b4df01dc815acc60c9d5934cd47b45d7269d1d32dad30",
+      "file": "L10.npz",
+      "max_velocity_fraction": 0.3342618688813463,
+      "max_grounded_gap_mm": 9.020977151819737e-05
+    },
+    {
+      "id": "L11",
+      "title": "左弧线行走",
+      "group": "locomotion",
+      "frames": 495,
+      "duration_s": 9.88,
+      "sha256": "c4a73610ca8822d3ed061ba6b400a62650d9885634c669d40dddddb64b2fc031",
+      "file": "L11.npz",
+      "max_velocity_fraction": 0.4949387930556006,
+      "max_grounded_gap_mm": 9.010545570786732e-05
+    },
+    {
+      "id": "L12",
+      "title": "右弧线行走",
+      "group": "locomotion",
+      "frames": 495,
+      "duration_s": 9.88,
+      "sha256": "deb8f39d68db06c2b7aebfb2c414d6ef80ef85e7ab67a6bd60b3824f739b058f",
+      "file": "L12.npz",
+      "max_velocity_fraction": 0.4945286142067121,
+      "max_grounded_gap_mm": 9.184464988803293e-05
+    },
+    {
+      "id": "T01",
+      "title": "停止示意",
+      "group": "traffic",
+      "frames": 295,
+      "duration_s": 5.88,
+      "sha256": "fe2a6010487f924f5458f7273033030094ed87fe021f17fcc3a9708d45a93ece",
+      "file": "T01.npz",
+      "max_velocity_fraction": 0.4031721928841011,
+      "max_grounded_gap_mm": 9.19381425218066e-05
+    },
+    {
+      "id": "T02",
+      "title": "直行放行",
+      "group": "traffic",
+      "frames": 381,
+      "duration_s": 7.6,
+      "sha256": "36ec3d1bc7bd6e8df420c21c8e34da04521071ad6f39d4d1a36eda45f5a607f7",
+      "file": "T02.npz",
+      "max_velocity_fraction": 0.31203256762478204,
+      "max_grounded_gap_mm": 8.844335157992544e-05
+    },
+    {
+      "id": "T03",
+      "title": "左转弯示意",
+      "group": "traffic",
+      "frames": 271,
+      "duration_s": 5.4,
+      "sha256": "5b8e533f5dfe130f17593ab18942c4fdc3072a1831b6610c0226d4fc40c5a1ba",
+      "file": "T03.npz",
+      "max_velocity_fraction": 0.3983024814492936,
+      "max_grounded_gap_mm": 9.400866207622677e-05
+    },
+    {
+      "id": "T04",
+      "title": "右转弯示意",
+      "group": "traffic",
+      "frames": 271,
+      "duration_s": 5.4,
+      "sha256": "e5d081dbcedd6b9a997fb66f1b7134e08ed4124709fcf37bb449ec7360fab67f",
+      "file": "T04.npz",
+      "max_velocity_fraction": 0.3983024814492936,
+      "max_grounded_gap_mm": 9.400866207622677e-05
+    },
+    {
+      "id": "T05",
+      "title": "左转待行",
+      "group": "traffic",
+      "frames": 256,
+      "duration_s": 5.1,
+      "sha256": "208d44975772109348935753aa22fac96205ff20f60cfb990b326209e977c2a7",
+      "file": "T05.npz",
+      "max_velocity_fraction": 0.19776617085311324,
+      "max_grounded_gap_mm": 9.639069328305772e-05
+    },
+    {
+      "id": "T06",
+      "title": "变道示意",
+      "group": "traffic",
+      "frames": 245,
+      "duration_s": 4.88,
+      "sha256": "21498ec7151ee254fdd764411b321605a5f9066b8339c1b387dbfbc885523837",
+      "file": "T06.npz",
+      "max_velocity_fraction": 0.2615549794852529,
+      "max_grounded_gap_mm": 9.279476611417925e-05
+    },
+    {
+      "id": "T07",
+      "title": "减速慢行",
+      "group": "traffic",
+      "frames": 291,
+      "duration_s": 5.8,
+      "sha256": "384b81b45ea5bb9371c01ff06940a508a15e7a782b7698773726a13d55c8a1fc",
+      "file": "T07.npz",
+      "max_velocity_fraction": 0.27514171984828917,
+      "max_grounded_gap_mm": 9.336022505513492e-05
+    },
+    {
+      "id": "T08",
+      "title": "靠边停车示意",
+      "group": "traffic",
+      "frames": 340,
+      "duration_s": 6.78,
+      "sha256": "82e72c66e63a2df39f6d304196c733b02b0d2ab62624283363f6e6203a61cc07",
+      "file": "T08.npz",
+      "max_velocity_fraction": 0.22150552495664844,
+      "max_grounded_gap_mm": 9.497631404346146e-05
+    },
+    {
+      "id": "G01",
+      "title": "挥手迎宾",
+      "group": "reception",
+      "frames": 271,
+      "duration_s": 5.4,
+      "sha256": "c7c169a45fe81149931004b6883e49e7d7502707554a595d0f670496eadbea96",
+      "file": "G01.npz",
+      "max_velocity_fraction": 0.26707084638118966,
+      "max_grounded_gap_mm": 9.167702091656543e-05
+    },
+    {
+      "id": "G02",
+      "title": "礼貌鞠躬",
+      "group": "reception",
+      "frames": 228,
+      "duration_s": 4.54,
+      "sha256": "4fb17df1f6b5192f2a1db77c46180d9460e0782e1e5aac43b176e58d99898dbb",
+      "file": "G02.npz",
+      "max_velocity_fraction": 0.12282444534573825,
+      "max_grounded_gap_mm": 9.540008447800341e-05
+    },
+    {
+      "id": "G03",
+      "title": "请往左侧通道",
+      "group": "reception",
+      "frames": 269,
+      "duration_s": 5.36,
+      "sha256": "4980fac768adc3cb5e6e5f591c1de9b388a8d0031d6ddb16ae74a99e7e573607",
+      "file": "G03.npz",
+      "max_velocity_fraction": 0.279164060939192,
+      "max_grounded_gap_mm": 9.133067341206974e-05
+    },
+    {
+      "id": "G04",
+      "title": "招手靠近",
+      "group": "reception",
+      "frames": 228,
+      "duration_s": 4.54,
+      "sha256": "0c4cac8757c73144b6bed803cbce62b60695b81cd38606684fd410f4328bce3d",
+      "file": "G04.npz",
+      "max_velocity_fraction": 0.41046484277916684,
+      "max_grounded_gap_mm": 9.849445068051133e-05
+    },
+    {
+      "id": "G05",
+      "title": "双向分流",
+      "group": "reception",
+      "frames": 271,
+      "duration_s": 5.4,
+      "sha256": "b2d550c0d21cbd23ef8d0e3d91f51c6e0abbd7629b12dab5acf926539f3a4d1e",
+      "file": "G05.npz",
+      "max_velocity_fraction": 0.22254321567586338,
+      "max_grounded_gap_mm": 9.413950416859579e-05
+    },
+    {
+      "id": "P01",
+      "title": "定点巡视",
+      "group": "coordination",
+      "frames": 330,
+      "duration_s": 6.58,
+      "sha256": "a4400cad5af9835186b24f2e09defb3ae2198e9aba84eea309c057cb3a5dcf33",
+      "file": "P01.npz",
+      "max_velocity_fraction": 0.22626317860038545,
+      "max_grounded_gap_mm": 9.400294945140913e-05
+    },
+    {
+      "id": "P02",
+      "title": "手台通话",
+      "group": "coordination",
+      "frames": 259,
+      "duration_s": 5.16,
+      "sha256": "c58dee49642994058d8d0e8120ab9e557985cfa9f4838a9ef1df28b3c316437c",
+      "file": "P02.npz",
+      "max_velocity_fraction": 0.23612177404145646,
+      "max_grounded_gap_mm": 9.239379328111752e-05
+    },
+    {
+      "id": "P03",
+      "title": "双臂设界",
+      "group": "coordination",
+      "frames": 299,
+      "duration_s": 5.96,
+      "sha256": "8b151233f42111f672cb8f66f91b54b38413ec14b6f8406bd1f04f68e3524bed",
+      "file": "P03.npz",
+      "max_velocity_fraction": 0.33104930837797847,
+      "max_grounded_gap_mm": 9.659700455060677e-05
+    },
+    {
+      "id": "P04",
+      "title": "发现障碍并绕行",
+      "group": "coordination",
+      "frames": 299,
+      "duration_s": 5.96,
+      "sha256": "6c4def7dcff90b949fc1b09362012c4670a489fd6a2cf1ec60bfdb930e35868c",
+      "file": "P04.npz",
+      "max_velocity_fraction": 0.25671799604021833,
+      "max_grounded_gap_mm": 9.295480732970235e-05
+    },
+    {
+      "id": "P05",
+      "title": "远距离召集",
+      "group": "coordination",
+      "frames": 330,
+      "duration_s": 6.58,
+      "sha256": "a7882692a73f98a671a3160145eb0506effdb648c70ae84a4e3932063c49189d",
+      "file": "P05.npz",
+      "max_velocity_fraction": 0.22608957795898094,
+      "max_grounded_gap_mm": 9.659495669046142e-05
+    },
+    {
+      "id": "W01",
+      "title": "双手接递",
+      "group": "work",
+      "frames": 371,
+      "duration_s": 7.4,
+      "sha256": "e0b348dc5b545bf0524d4bd98f39f5cf834e77b045c631483782c8bcda54f6d0",
+      "file": "W01.npz",
+      "max_velocity_fraction": 0.21996908813241484,
+      "max_grounded_gap_mm": 9.590241644309022e-05
+    },
+    {
+      "id": "W02",
+      "title": "低位取放",
+      "group": "work",
+      "frames": 399,
+      "duration_s": 7.96,
+      "sha256": "7b79966e5acc5de19a7e4a770dca36c238227284ba7c1f2661711485d25fef67",
+      "file": "W02.npz",
+      "max_velocity_fraction": 0.2393725171995594,
+      "max_grounded_gap_mm": 9.813811163630198e-05
+    },
+    {
+      "id": "W03",
+      "title": "高低位面板操作",
+      "group": "work",
+      "frames": 351,
+      "duration_s": 7.0,
+      "sha256": "e6d5694d9493a3d025ba19059cd22e06e201e09af6258e83ef270a49f5ef24cf",
+      "file": "W03.npz",
+      "max_velocity_fraction": 0.275725843317933,
+      "max_grounded_gap_mm": 9.068954829032777e-05
+    },
+    {
+      "id": "W04",
+      "title": "左右低位检查",
+      "group": "work",
+      "frames": 359,
+      "duration_s": 7.16,
+      "sha256": "5f09905ebb651c1769241c2e35e7f7fde9169f4c05706e7710cbe2282789e737",
+      "file": "W04.npz",
+      "max_velocity_fraction": 0.20485480442062673,
+      "max_grounded_gap_mm": 9.532255681402729e-05
+    }
+  ],
+  "excluded": {},
+  "notes": [
+    "SI units, wxyz quaternions, world-frame root velocities. Events and contact spans use zero-based inclusive clip frames. Offset is the start of the 386-frame common sequence.",
+    "Contacts describe box proximity within 1 micrometre. Self-overlap counts use active MJCF pairs only. Adjacent hard knee shells intersect in all three rises.",
+    "Simulation only. Prior effort screening found unresolved contacts and excess effort in the get-ups. Do not deploy these references on hardware."
+  ],
+  "batch": "B93-02"
+}

@@ -1,0 +1,9 @@
+# Windows, Python 3.10. Training uses the separate Linux environment in pyproject.toml.
+mujoco==3.3.3
+torch==2.5.1
+numpy==1.26.4
+Pillow==11.0.0
+glfw==2.10.2
+PyOpenGL==3.1.10
+scipy==1.15.3
+tensorboard==2.20.0

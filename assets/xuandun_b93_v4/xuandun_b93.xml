@@ -1,0 +1,496 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujoco model="xuandun_b93">
+  <!-- SIMULATION ONLY. Deep braced recovery. Knee shell interference above approx 94.7 deg. Not hardware limits. -->
+  <compiler angle="radian" inertiafromgeom="false" balanceinertia="false" fusestatic="false" autolimits="true" />
+  <option timestep="0.0025" gravity="0 0 -9.81" integrator="implicitfast" iterations="60" />
+  <visual>
+    <global offwidth="1600" offheight="1800" fovy="30" />
+    <headlight ambient=".54 .54 .56" diffuse=".66 .65 .66" specular=".25 .25 .25" />
+  </visual>
+  <asset>
+    <material name="BASE_S_graphite" rgba="0.176470588235 0.188235294118 0.203921568627 1" emission="0" specular=".32" shininess=".35" />
+    <mesh file="meshes/BASE_S_graphite.stl" name="BASE_S_graphite" />
+    <material name="BASE_S_navy" rgba="0.117647058824 0.164705882353 0.227450980392 1" emission="0" specular=".32" shininess=".35" />
+    <mesh file="meshes/BASE_S_navy.stl" name="BASE_S_navy" />
+    <material name="BASE_S_gunmetal" rgba="0.192156862745 0.219607843137 0.258823529412 1" emission="0" specular=".32" shininess=".35" />
+    <mesh file="meshes/BASE_S_gunmetal.stl" name="BASE_S_gunmetal" />
+    <material name="L_HIP_P_S_graphite" rgba="0.176470588235 0.188235294118 0.203921568627 1" emission="0" specular=".32" shininess=".35" />
+    <mesh file="meshes/L_HIP_P_S_graphite.stl" name="L_HIP_P_S_graphite" />
+    <material name="L_HIP_P_S_navy" rgba="0.117647058824 0.164705882353 0.227450980392 1" emission="0" specular=".32" shininess=".35" />
+    <mesh file="meshes/L_HIP_P_S_navy.stl" name="L_HIP_P_S_navy" />
+    <material name="L_HIP_P_S_gunmetal" rgba="0.192156862745 0.219607843137 0.258823529412 1" emission="0" specular=".32" shininess=".35" />
+    <mesh file="meshes/L_HIP_P_S_gunmetal.stl" name="L_HIP_P_S_gunmetal" />
+    <material name="L_HIP_R_S_graphite" rgba="0.176470588235 0.188235294118 0.203921568627 1" emission="0" specular=".32" shininess=".35" />
+    <mesh file="meshes/L_HIP_R_S_graphite.stl" name="L_HIP_R_S_graphite" />
+    <material name="L_HIP_R_S_navy" rgba="0.117647058824 0.164705882353 0.227450980392 1" emission="0" specular=".32" shininess=".35" />
+    <mesh file="meshes/L_HIP_R_S_navy.stl" name="L_HIP_R_S_navy" />
+    <material name="L_HIP_R_S_gunmetal" rgba="0.192156862745 0.219607843137 0.258823529412 1" emission="0" specular=".32" shininess=".35" />
+    <mesh file="meshes/L_HIP_R_S_gunmetal.stl" name="L_HIP_R_S_gunmetal" />
+    <material name="L_HIP_Y_S_graphite" rgba="0.176470588235 0.188235294118 0.203921568627 1" emission="0" specular=".32" shininess=".35" />
+    <mesh file="meshes/L_HIP_Y_S_graphite.stl" name="L_HIP_Y_S_graphite" />
+    <material name="L_HIP_Y_S_navy" rgba="0.117647058824 0.164705882353 0.227450980392 1" emission="0" specular=".32" shininess=".35" />
+    <mesh file="meshes/L_HIP_Y_S_navy.stl" name="L_HIP_Y_S_navy" />
+    <material name="L_HIP_Y_S_gunmetal" rgba="0.192156862745 0.219607843137 0.258823529412 1" emission="0" specular=".32" shininess=".35" />
+    <mesh file="meshes/L_HIP_Y_S_gunmetal.stl" name="L_HIP_Y_S_gunmetal" />
+    <material name="L_HIP_Y_S_alloy" rgba="0.309803921569 0.349019607843 0.403921568627 1" emission="0" specular=".32" shininess=".35" />
+    <mesh file="meshes/L_HIP_Y_S_alloy.stl" name="L_HIP_Y_S_alloy" />
+    <material name="L_SHANK_navy" rgba="0.117647058824 0.164705882353 0.227450980392 1" emission="0" specular=".32" shininess=".35" />
+    <mesh file="meshes/L_SHANK_navy.stl" name="L_SHANK_navy" />
+    <material name="L_SHANK_gunmetal" rgba="0.192156862745 0.219607843137 0.258823529412 1" emission="0" specular=".32" shininess=".35" />
+    <mesh file="meshes/L_SHANK_gunmetal.stl" name="L_SHANK_gunmetal" />
+    <material name="L_SHANK_graphite" rgba="0.176470588235 0.188235294118 0.203921568627 1" emission="0" specular=".32" shininess=".35" />
+    <mesh file="meshes/L_SHANK_graphite.stl" name="L_SHANK_graphite" />
+    <material name="L_GIMBAL_gunmetal" rgba="0.192156862745 0.219607843137 0.258823529412 1" emission="0" specular=".32" shininess=".35" />
+    <mesh file="meshes/L_GIMBAL_gunmetal.stl" name="L_GIMBAL_gunmetal" />
+    <material name="L_FOOT_graphite" rgba="0.176470588235 0.188235294118 0.203921568627 1" emission="0" specular=".32" shininess=".35" />
+    <mesh file="meshes/L_FOOT_graphite.stl" name="L_FOOT_graphite" />
+    <material name="L_FOOT_navy" rgba="0.117647058824 0.164705882353 0.227450980392 1" emission="0" specular=".32" shininess=".35" />
+    <mesh file="meshes/L_FOOT_navy.stl" name="L_FOOT_navy" />
+    <material name="L_FOOT_gunmetal" rgba="0.192156862745 0.219607843137 0.258823529412 1" emission="0" specular=".32" shininess=".35" />
+    <mesh file="meshes/L_FOOT_gunmetal.stl" name="L_FOOT_gunmetal" />
+    <material name="R_HIP_P_S_graphite" rgba="0.176470588235 0.188235294118 0.203921568627 1" emission="0" specular=".32" shininess=".35" />
+    <mesh file="meshes/R_HIP_P_S_graphite.stl" name="R_HIP_P_S_graphite" />
+    <material name="R_HIP_P_S_navy" rgba="0.117647058824 0.164705882353 0.227450980392 1" emission="0" specular=".32" shininess=".35" />
+    <mesh file="meshes/R_HIP_P_S_navy.stl" name="R_HIP_P_S_navy" />
+    <material name="R_HIP_P_S_gunmetal" rgba="0.192156862745 0.219607843137 0.258823529412 1" emission="0" specular=".32" shininess=".35" />
+    <mesh file="meshes/R_HIP_P_S_gunmetal.stl" name="R_HIP_P_S_gunmetal" />
+    <material name="R_HIP_R_S_graphite" rgba="0.176470588235 0.188235294118 0.203921568627 1" emission="0" specular=".32" shininess=".35" />
+    <mesh file="meshes/R_HIP_R_S_graphite.stl" name="R_HIP_R_S_graphite" />
+    <material name="R_HIP_R_S_gunmetal" rgba="0.192156862745 0.219607843137 0.258823529412 1" emission="0" specular=".32" shininess=".35" />
+    <mesh file="meshes/R_HIP_R_S_gunmetal.stl" name="R_HIP_R_S_gunmetal" />
+    <material name="R_HIP_R_S_navy" rgba="0.117647058824 0.164705882353 0.227450980392 1" emission="0" specular=".32" shininess=".35" />
+    <mesh file="meshes/R_HIP_R_S_navy.stl" name="R_HIP_R_S_navy" />
+    <material name="R_HIP_Y_S_graphite" rgba="0.176470588235 0.188235294118 0.203921568627 1" emission="0" specular=".32" shininess=".35" />
+    <mesh file="meshes/R_HIP_Y_S_graphite.stl" name="R_HIP_Y_S_graphite" />
+    <material name="R_HIP_Y_S_navy" rgba="0.117647058824 0.164705882353 0.227450980392 1" emission="0" specular=".32" shininess=".35" />
+    <mesh file="meshes/R_HIP_Y_S_navy.stl" name="R_HIP_Y_S_navy" />
+    <material name="R_HIP_Y_S_gunmetal" rgba="0.192156862745 0.219607843137 0.258823529412 1" emission="0" specular=".32" shininess=".35" />
+    <mesh file="meshes/R_HIP_Y_S_gunmetal.stl" name="R_HIP_Y_S_gunmetal" />
+    <material name="R_HIP_Y_S_alloy" rgba="0.309803921569 0.349019607843 0.403921568627 1" emission="0" specular=".32" shininess=".35" />
+    <mesh file="meshes/R_HIP_Y_S_alloy.stl" name="R_HIP_Y_S_alloy" />
+    <material name="R_SHANK_navy" rgba="0.117647058824 0.164705882353 0.227450980392 1" emission="0" specular=".32" shininess=".35" />
+    <mesh file="meshes/R_SHANK_navy.stl" name="R_SHANK_navy" />
+    <material name="R_SHANK_gunmetal" rgba="0.192156862745 0.219607843137 0.258823529412 1" emission="0" specular=".32" shininess=".35" />
+    <mesh file="meshes/R_SHANK_gunmetal.stl" name="R_SHANK_gunmetal" />
+    <material name="R_SHANK_graphite" rgba="0.176470588235 0.188235294118 0.203921568627 1" emission="0" specular=".32" shininess=".35" />
+    <mesh file="meshes/R_SHANK_graphite.stl" name="R_SHANK_graphite" />
+    <material name="R_GIMBAL_gunmetal" rgba="0.192156862745 0.219607843137 0.258823529412 1" emission="0" specular=".32" shininess=".35" />
+    <mesh file="meshes/R_GIMBAL_gunmetal.stl" name="R_GIMBAL_gunmetal" />
+    <material name="R_FOOT_graphite" rgba="0.176470588235 0.188235294118 0.203921568627 1" emission="0" specular=".32" shininess=".35" />
+    <mesh file="meshes/R_FOOT_graphite.stl" name="R_FOOT_graphite" />
+    <material name="R_FOOT_navy" rgba="0.117647058824 0.164705882353 0.227450980392 1" emission="0" specular=".32" shininess=".35" />
+    <mesh file="meshes/R_FOOT_navy.stl" name="R_FOOT_navy" />
+    <material name="R_FOOT_gunmetal" rgba="0.192156862745 0.219607843137 0.258823529412 1" emission="0" specular=".32" shininess=".35" />
+    <mesh file="meshes/R_FOOT_gunmetal.stl" name="R_FOOT_gunmetal" />
+    <material name="AXREV_WAIST_YAW_graphite" rgba="0.176470588235 0.188235294118 0.203921568627 1" emission="0" specular=".32" shininess=".35" />
+    <mesh file="meshes/AXREV_WAIST_YAW_graphite.stl" name="AXREV_WAIST_YAW_graphite" />
+    <material name="AXREV_WAIST_YAW_gunmetal" rgba="0.192156862745 0.219607843137 0.258823529412 1" emission="0" specular=".32" shininess=".35" />
+    <mesh file="meshes/AXREV_WAIST_YAW_gunmetal.stl" name="AXREV_WAIST_YAW_gunmetal" />
+    <material name="AXREV_WAIST_YAW_navy" rgba="0.117647058824 0.164705882353 0.227450980392 1" emission="0" specular=".32" shininess=".35" />
+    <mesh file="meshes/AXREV_WAIST_YAW_navy.stl" name="AXREV_WAIST_YAW_navy" />
+    <material name="AXREV_WAIST_ROLL_graphite" rgba="0.176470588235 0.188235294118 0.203921568627 1" emission="0" specular=".32" shininess=".35" />
+    <mesh file="meshes/AXREV_WAIST_ROLL_graphite.stl" name="AXREV_WAIST_ROLL_graphite" />
+    <material name="WAIST_P_S_graphite" rgba="0.176470588235 0.188235294118 0.203921568627 1" emission="0" specular=".32" shininess=".35" />
+    <mesh file="meshes/WAIST_P_S_graphite.stl" name="WAIST_P_S_graphite" />
+    <material name="WAIST_P_S_navy" rgba="0.117647058824 0.164705882353 0.227450980392 1" emission="0" specular=".32" shininess=".35" />
+    <mesh file="meshes/WAIST_P_S_navy.stl" name="WAIST_P_S_navy" />
+    <material name="WAIST_P_S_gunmetal" rgba="0.192156862745 0.219607843137 0.258823529412 1" emission="0" specular=".32" shininess=".35" />
+    <mesh file="meshes/WAIST_P_S_gunmetal.stl" name="WAIST_P_S_gunmetal" />
+    <material name="WAIST_P_S_blue" rgba="0.078431372549 0.392156862745 1 1" emission=".78" specular=".32" shininess=".35" />
+    <mesh file="meshes/WAIST_P_S_blue.stl" name="WAIST_P_S_blue" />
+    <material name="WAIST_P_S_red" rgba="1 0.078431372549 0.078431372549 1" emission=".78" specular=".32" shininess=".35" />
+    <mesh file="meshes/WAIST_P_S_red.stl" name="WAIST_P_S_red" />
+    <material name="L_SHOULDER_P_S_graphite" rgba="0.176470588235 0.188235294118 0.203921568627 1" emission="0" specular=".32" shininess=".35" />
+    <mesh file="meshes/L_SHOULDER_P_S_graphite.stl" name="L_SHOULDER_P_S_graphite" />
+    <material name="L_SHOULDER_P_S_navy" rgba="0.117647058824 0.164705882353 0.227450980392 1" emission="0" specular=".32" shininess=".35" />
+    <mesh file="meshes/L_SHOULDER_P_S_navy.stl" name="L_SHOULDER_P_S_navy" />
+    <material name="L_SHOULDER_P_S_gunmetal" rgba="0.192156862745 0.219607843137 0.258823529412 1" emission="0" specular=".32" shininess=".35" />
+    <mesh file="meshes/L_SHOULDER_P_S_gunmetal.stl" name="L_SHOULDER_P_S_gunmetal" />
+    <material name="L_SHOULDER_R_S_graphite" rgba="0.176470588235 0.188235294118 0.203921568627 1" emission="0" specular=".32" shininess=".35" />
+    <mesh file="meshes/L_SHOULDER_R_S_graphite.stl" name="L_SHOULDER_R_S_graphite" />
+    <material name="L_SHOULDER_R_S_gunmetal" rgba="0.192156862745 0.219607843137 0.258823529412 1" emission="0" specular=".32" shininess=".35" />
+    <mesh file="meshes/L_SHOULDER_R_S_gunmetal.stl" name="L_SHOULDER_R_S_gunmetal" />
+    <material name="L_SHOULDER_R_S_navy" rgba="0.117647058824 0.164705882353 0.227450980392 1" emission="0" specular=".32" shininess=".35" />
+    <mesh file="meshes/L_SHOULDER_R_S_navy.stl" name="L_SHOULDER_R_S_navy" />
+    <material name="L_SHOULDER_Y_S_navy" rgba="0.117647058824 0.164705882353 0.227450980392 1" emission="0" specular=".32" shininess=".35" />
+    <mesh file="meshes/L_SHOULDER_Y_S_navy.stl" name="L_SHOULDER_Y_S_navy" />
+    <material name="L_SHOULDER_Y_S_graphite" rgba="0.176470588235 0.188235294118 0.203921568627 1" emission="0" specular=".32" shininess=".35" />
+    <mesh file="meshes/L_SHOULDER_Y_S_graphite.stl" name="L_SHOULDER_Y_S_graphite" />
+    <material name="L_SHOULDER_Y_S_gunmetal" rgba="0.192156862745 0.219607843137 0.258823529412 1" emission="0" specular=".32" shininess=".35" />
+    <mesh file="meshes/L_SHOULDER_Y_S_gunmetal.stl" name="L_SHOULDER_Y_S_gunmetal" />
+    <material name="L_ELBOW_Y_S_navy" rgba="0.117647058824 0.164705882353 0.227450980392 1" emission="0" specular=".32" shininess=".35" />
+    <mesh file="meshes/L_ELBOW_Y_S_navy.stl" name="L_ELBOW_Y_S_navy" />
+    <material name="L_ELBOW_Y_S_graphite" rgba="0.176470588235 0.188235294118 0.203921568627 1" emission="0" specular=".32" shininess=".35" />
+    <mesh file="meshes/L_ELBOW_Y_S_graphite.stl" name="L_ELBOW_Y_S_graphite" />
+    <material name="L_ELBOW_Y_S_gunmetal" rgba="0.192156862745 0.219607843137 0.258823529412 1" emission="0" specular=".32" shininess=".35" />
+    <mesh file="meshes/L_ELBOW_Y_S_gunmetal.stl" name="L_ELBOW_Y_S_gunmetal" />
+    <material name="L_WRIST_R_S_graphite" rgba="0.176470588235 0.188235294118 0.203921568627 1" emission="0" specular=".32" shininess=".35" />
+    <mesh file="meshes/L_WRIST_R_S_graphite.stl" name="L_WRIST_R_S_graphite" />
+    <material name="L_WRIST_R_S_navy" rgba="0.117647058824 0.164705882353 0.227450980392 1" emission="0" specular=".32" shininess=".35" />
+    <mesh file="meshes/L_WRIST_R_S_navy.stl" name="L_WRIST_R_S_navy" />
+    <material name="L_WRIST_R_S_gunmetal" rgba="0.192156862745 0.219607843137 0.258823529412 1" emission="0" specular=".32" shininess=".35" />
+    <mesh file="meshes/L_WRIST_R_S_gunmetal.stl" name="L_WRIST_R_S_gunmetal" />
+    <material name="L_WRIST_P_S_graphite" rgba="0.176470588235 0.188235294118 0.203921568627 1" emission="0" specular=".32" shininess=".35" />
+    <mesh file="meshes/L_WRIST_P_S_graphite.stl" name="L_WRIST_P_S_graphite" />
+    <material name="L_WRIST_P_S_gunmetal" rgba="0.192156862745 0.219607843137 0.258823529412 1" emission="0" specular=".32" shininess=".35" />
+    <mesh file="meshes/L_WRIST_P_S_gunmetal.stl" name="L_WRIST_P_S_gunmetal" />
+    <material name="L_WRIST_Y_S_gunmetal" rgba="0.192156862745 0.219607843137 0.258823529412 1" emission="0" specular=".32" shininess=".35" />
+    <mesh file="meshes/L_WRIST_Y_S_gunmetal.stl" name="L_WRIST_Y_S_gunmetal" />
+    <material name="L_WRIST_Y_S_graphite" rgba="0.176470588235 0.188235294118 0.203921568627 1" emission="0" specular=".32" shininess=".35" />
+    <mesh file="meshes/L_WRIST_Y_S_graphite.stl" name="L_WRIST_Y_S_graphite" />
+    <material name="R_SHOULDER_P_S_graphite" rgba="0.176470588235 0.188235294118 0.203921568627 1" emission="0" specular=".32" shininess=".35" />
+    <mesh file="meshes/R_SHOULDER_P_S_graphite.stl" name="R_SHOULDER_P_S_graphite" />
+    <material name="R_SHOULDER_P_S_navy" rgba="0.117647058824 0.164705882353 0.227450980392 1" emission="0" specular=".32" shininess=".35" />
+    <mesh file="meshes/R_SHOULDER_P_S_navy.stl" name="R_SHOULDER_P_S_navy" />
+    <material name="R_SHOULDER_P_S_gunmetal" rgba="0.192156862745 0.219607843137 0.258823529412 1" emission="0" specular=".32" shininess=".35" />
+    <mesh file="meshes/R_SHOULDER_P_S_gunmetal.stl" name="R_SHOULDER_P_S_gunmetal" />
+    <material name="R_SHOULDER_R_S_graphite" rgba="0.176470588235 0.188235294118 0.203921568627 1" emission="0" specular=".32" shininess=".35" />
+    <mesh file="meshes/R_SHOULDER_R_S_graphite.stl" name="R_SHOULDER_R_S_graphite" />
+    <material name="R_SHOULDER_R_S_gunmetal" rgba="0.192156862745 0.219607843137 0.258823529412 1" emission="0" specular=".32" shininess=".35" />
+    <mesh file="meshes/R_SHOULDER_R_S_gunmetal.stl" name="R_SHOULDER_R_S_gunmetal" />
+    <material name="R_SHOULDER_R_S_navy" rgba="0.117647058824 0.164705882353 0.227450980392 1" emission="0" specular=".32" shininess=".35" />
+    <mesh file="meshes/R_SHOULDER_R_S_navy.stl" name="R_SHOULDER_R_S_navy" />
+    <material name="R_SHOULDER_Y_S_navy" rgba="0.117647058824 0.164705882353 0.227450980392 1" emission="0" specular=".32" shininess=".35" />
+    <mesh file="meshes/R_SHOULDER_Y_S_navy.stl" name="R_SHOULDER_Y_S_navy" />
+    <material name="R_SHOULDER_Y_S_graphite" rgba="0.176470588235 0.188235294118 0.203921568627 1" emission="0" specular=".32" shininess=".35" />
+    <mesh file="meshes/R_SHOULDER_Y_S_graphite.stl" name="R_SHOULDER_Y_S_graphite" />
+    <material name="R_SHOULDER_Y_S_gunmetal" rgba="0.192156862745 0.219607843137 0.258823529412 1" emission="0" specular=".32" shininess=".35" />
+    <mesh file="meshes/R_SHOULDER_Y_S_gunmetal.stl" name="R_SHOULDER_Y_S_gunmetal" />
+    <material name="R_ELBOW_Y_S_navy" rgba="0.117647058824 0.164705882353 0.227450980392 1" emission="0" specular=".32" shininess=".35" />
+    <mesh file="meshes/R_ELBOW_Y_S_navy.stl" name="R_ELBOW_Y_S_navy" />
+    <material name="R_ELBOW_Y_S_graphite" rgba="0.176470588235 0.188235294118 0.203921568627 1" emission="0" specular=".32" shininess=".35" />
+    <mesh file="meshes/R_ELBOW_Y_S_graphite.stl" name="R_ELBOW_Y_S_graphite" />
+    <material name="R_ELBOW_Y_S_gunmetal" rgba="0.192156862745 0.219607843137 0.258823529412 1" emission="0" specular=".32" shininess=".35" />
+    <mesh file="meshes/R_ELBOW_Y_S_gunmetal.stl" name="R_ELBOW_Y_S_gunmetal" />
+    <material name="R_WRIST_R_S_graphite" rgba="0.176470588235 0.188235294118 0.203921568627 1" emission="0" specular=".32" shininess=".35" />
+    <mesh file="meshes/R_WRIST_R_S_graphite.stl" name="R_WRIST_R_S_graphite" />
+    <material name="R_WRIST_R_S_navy" rgba="0.117647058824 0.164705882353 0.227450980392 1" emission="0" specular=".32" shininess=".35" />
+    <mesh file="meshes/R_WRIST_R_S_navy.stl" name="R_WRIST_R_S_navy" />
+    <material name="R_WRIST_R_S_gunmetal" rgba="0.192156862745 0.219607843137 0.258823529412 1" emission="0" specular=".32" shininess=".35" />
+    <mesh file="meshes/R_WRIST_R_S_gunmetal.stl" name="R_WRIST_R_S_gunmetal" />
+    <material name="R_WRIST_P_S_graphite" rgba="0.176470588235 0.188235294118 0.203921568627 1" emission="0" specular=".32" shininess=".35" />
+    <mesh file="meshes/R_WRIST_P_S_graphite.stl" name="R_WRIST_P_S_graphite" />
+    <material name="R_WRIST_P_S_gunmetal" rgba="0.192156862745 0.219607843137 0.258823529412 1" emission="0" specular=".32" shininess=".35" />
+    <mesh file="meshes/R_WRIST_P_S_gunmetal.stl" name="R_WRIST_P_S_gunmetal" />
+    <material name="R_WRIST_Y_S_gunmetal" rgba="0.192156862745 0.219607843137 0.258823529412 1" emission="0" specular=".32" shininess=".35" />
+    <mesh file="meshes/R_WRIST_Y_S_gunmetal.stl" name="R_WRIST_Y_S_gunmetal" />
+    <material name="R_WRIST_Y_S_graphite" rgba="0.176470588235 0.188235294118 0.203921568627 1" emission="0" specular=".32" shininess=".35" />
+    <mesh file="meshes/R_WRIST_Y_S_graphite.stl" name="R_WRIST_Y_S_graphite" />
+    <material name="R09_NECK_YAW_YOKE_gunmetal" rgba="0.192156862745 0.219607843137 0.258823529412 1" emission="0" specular=".32" shininess=".35" />
+    <mesh file="meshes/R09_NECK_YAW_YOKE_gunmetal.stl" name="R09_NECK_YAW_YOKE_gunmetal" />
+    <material name="R09_NECK_PLATFORM_navy" rgba="0.117647058824 0.164705882353 0.227450980392 1" emission="0" specular=".32" shininess=".35" />
+    <mesh file="meshes/R09_NECK_PLATFORM_navy.stl" name="R09_NECK_PLATFORM_navy" />
+    <material name="R09_NECK_PLATFORM_graphite" rgba="0.176470588235 0.188235294118 0.203921568627 1" emission="0" specular=".32" shininess=".35" />
+    <mesh file="meshes/R09_NECK_PLATFORM_graphite.stl" name="R09_NECK_PLATFORM_graphite" />
+    <material name="R09_NECK_PLATFORM_glass" rgba="0.0313725490196 0.0509803921569 0.0823529411765 1" emission="0" specular=".78" shininess=".76" />
+    <mesh file="meshes/R09_NECK_PLATFORM_glass.stl" name="R09_NECK_PLATFORM_glass" />
+    <material name="R09_NECK_PLATFORM_gunmetal" rgba="0.192156862745 0.219607843137 0.258823529412 1" emission="0" specular=".32" shininess=".35" />
+    <mesh file="meshes/R09_NECK_PLATFORM_gunmetal.stl" name="R09_NECK_PLATFORM_gunmetal" />
+  </asset>
+  <worldbody>
+    <light pos="1 -1 4" dir="-0.2 0.2 -1" diffuse=".68 .72 .80" specular=".7 .7 .78" castshadow="true" />
+    <light pos="-2 1 3" dir="1 -0.3 -1" diffuse=".8 .84 .9" specular=".6 .65 .7" castshadow="false" />
+    <geom type="plane" name="floor" size="0 0 .1" rgba=".80 .83 .87 1" friction=".9 .01 .001" condim="3" />
+    <body name="BASE_S" pos="0.03 0 1.055">
+      <freejoint name="floating_base" />
+      <inertial pos="-0.00483805002311 6.75598650257e-05 0.0272780658222" mass="6.09119775233" fullinertia="0.0429440878876 0.0380481001571 0.0360451658946 -6.71641845327e-05 0.000251898315667 -9.46357910032e-06" />
+      <geom type="mesh" mesh="BASE_S_graphite" name="BASE_S_graphite" material="BASE_S_graphite" group="2" contype="0" conaffinity="0" density="0" />
+      <geom type="mesh" mesh="BASE_S_navy" name="BASE_S_navy" material="BASE_S_navy" group="2" contype="0" conaffinity="0" density="0" />
+      <geom type="mesh" mesh="BASE_S_gunmetal" name="BASE_S_gunmetal" material="BASE_S_gunmetal" group="2" contype="0" conaffinity="0" density="0" />
+      <geom type="box" size="0.086 0.088 0.08" name="BASE_S_c0" pos="-0.005 0 0.031" euler="0 0 0" rgba=".2 .4 .6 0" group="3" friction=".9 .01 .001" condim="3" />
+      <body name="L_HIP_P_S" pos="0 0.0425 0">
+        <joint type="hinge" name="left_hip_pitch" axis="0 1 0" range="-2.33874119767 0.523598775598" armature="0.0" />
+        <inertial pos="-0.000241345209853 0.0813761160651 -0.0860123167184" mass="2.13644254489" fullinertia="0.00802486012584 0.00733586969585 0.00515717396566 2.59962297638e-05 -7.3431771517e-05 0.00137667598301" />
+        <geom type="mesh" mesh="L_HIP_P_S_graphite" name="L_HIP_P_S_graphite" material="L_HIP_P_S_graphite" group="2" contype="0" conaffinity="0" density="0" />
+        <geom type="mesh" mesh="L_HIP_P_S_navy" name="L_HIP_P_S_navy" material="L_HIP_P_S_navy" group="2" contype="0" conaffinity="0" density="0" />
+        <geom type="mesh" mesh="L_HIP_P_S_gunmetal" name="L_HIP_P_S_gunmetal" material="L_HIP_P_S_gunmetal" group="2" contype="0" conaffinity="0" density="0" />
+        <geom type="box" size="0.066 0.042 0.0575" name="L_HIP_P_S_c0" pos="-0.001 0.0915 -0.061" euler="0 0 0" rgba=".2 .4 .6 0" group="3" friction=".9 .01 .001" condim="3" />
+        <body name="L_HIP_R_S" pos="0 0.09 -0.106">
+          <joint type="hinge" name="left_hip_roll" axis="1 0 0" range="-0.209439510239 0.959931088597" armature="0.0" />
+          <inertial pos="0.012118545313 0.000731454095377 -0.0763167403922" mass="1.84318139443" fullinertia="0.00562477575133 0.00675943566776 0.00510419722355 -1.67192757992e-05 -0.00083256270803 3.27483650447e-05" />
+          <geom type="mesh" mesh="L_HIP_R_S_graphite" name="L_HIP_R_S_graphite" material="L_HIP_R_S_graphite" group="2" contype="0" conaffinity="0" density="0" />
+          <geom type="mesh" mesh="L_HIP_R_S_navy" name="L_HIP_R_S_navy" material="L_HIP_R_S_navy" group="2" contype="0" conaffinity="0" density="0" />
+          <geom type="mesh" mesh="L_HIP_R_S_gunmetal" name="L_HIP_R_S_gunmetal" material="L_HIP_R_S_gunmetal" group="2" contype="0" conaffinity="0" density="0" />
+          <geom type="box" size="0.0635 0.0635 0.0465" name="L_HIP_R_S_c0" pos="0 -0.0005 -0.076" euler="0 0 0.10471975512" rgba=".2 .4 .6 0" group="3" friction=".9 .01 .001" condim="3" />
+          <body name="L_HIP_Y_S" pos="0 0 -0.103">
+            <joint type="hinge" name="left_hip_yaw" axis="0 0 1" range="-0.610865238198 0.610865238198" armature="0.0" />
+            <inertial pos="0.00730328126155 0.00268634928493 -0.129426966756" mass="6.11960991068" fullinertia="0.0585439402441 0.064323051554 0.0270497116343 -0.000854550701249 -0.00784158692853 0.00132230937615" />
+            <geom type="mesh" mesh="L_HIP_Y_S_graphite" name="L_HIP_Y_S_graphite" material="L_HIP_Y_S_graphite" group="2" contype="0" conaffinity="0" density="0" />
+            <geom type="mesh" mesh="L_HIP_Y_S_navy" name="L_HIP_Y_S_navy" material="L_HIP_Y_S_navy" group="2" contype="0" conaffinity="0" density="0" />
+            <geom type="mesh" mesh="L_HIP_Y_S_gunmetal" name="L_HIP_Y_S_gunmetal" material="L_HIP_Y_S_gunmetal" group="2" contype="0" conaffinity="0" density="0" />
+            <geom type="mesh" mesh="L_HIP_Y_S_alloy" name="L_HIP_Y_S_alloy" material="L_HIP_Y_S_alloy" group="2" contype="0" conaffinity="0" density="0" />
+            <geom type="box" size="0.0795 0.0675 0.106" name="L_HIP_Y_S_c0" pos="-0.006 0.0005 -0.125" euler="0 0.0523598775598 0.10471975512" rgba=".2 .4 .6 0" group="3" friction=".9 .01 .001" condim="3" />
+            <geom type="box" size="0.06 0.0575 0.035" name="L_HIP_Y_S_c1" pos="-0.012 0.0035 -0.245" euler="0 0 0.10471975512" rgba=".2 .4 .6 0" group="3" friction=".9 .01 .001" condim="3" />
+            <body name="L_SHANK" pos="-0.028133315597 0.004584381475 -0.2385">
+              <joint type="hinge" name="left_knee_pitch" axis="-0.104528463041 0.994521895392 0" range="0 2.35619449019" armature="0.0" />
+              <inertial pos="0.0144695260798 0.0266115311128 -0.261727943744" mass="5.85081399701" fullinertia="0.115343340383 0.117279333924 0.0175619200728 0.00022194596243 -0.00681858469965 0.00265397263077" />
+              <geom type="mesh" mesh="L_SHANK_navy" name="L_SHANK_navy" material="L_SHANK_navy" group="2" contype="0" conaffinity="0" density="0" />
+              <geom type="mesh" mesh="L_SHANK_gunmetal" name="L_SHANK_gunmetal" material="L_SHANK_gunmetal" group="2" contype="0" conaffinity="0" density="0" />
+              <geom type="mesh" mesh="L_SHANK_graphite" name="L_SHANK_graphite" material="L_SHANK_graphite" group="2" contype="0" conaffinity="0" density="0" />
+              <geom type="box" size="0.068 0.062 0.1085" name="L_SHANK_c0" pos="0.007133315597 0.013915618525 -0.1625" euler="0.0488692190558 0.0174532925199 0.10471975512" rgba=".2 .4 .6 0" group="3" friction=".9 .01 .001" condim="3" />
+              <geom type="box" size="0.053 0.049 0.1025" name="L_SHANK_c1" pos="-0.002866684403 0.022915618525 -0.3825" euler="0.0349065850399 0.0349065850399 0.10471975512" rgba=".2 .4 .6 0" group="3" friction=".9 .01 .001" condim="3" />
+              <body name="L_GIMBAL" pos="-0.009347882417 0.026755140677 -0.538922688067">
+                <joint type="hinge" name="left_ankle_pitch" axis="-0.104528463041 0.994521895392 0" range="-0.802851455917 0.261799387799" armature="0.000819722632184083" />
+                <inertial pos="0.00224044617176 0.000235566775158 7.34275154707e-08" mass="0.210479523974" fullinertia="5.95007773877e-05 4.22451283976e-05 9.32348376083e-05 1.83439100072e-06 -2.37420522918e-10 4.64089909766e-10" />
+                <geom type="mesh" mesh="L_GIMBAL_gunmetal" name="L_GIMBAL_gunmetal" material="L_GIMBAL_gunmetal" group="2" contype="0" conaffinity="0" density="0" />
+                <body name="L_FOOT" pos="0 0 0">
+                  <joint type="hinge" name="left_ankle_roll" axis="0.994521895392 0.104528463041 0" range="-0.125663706144 0.125663706144" armature="0.00025896215475197226" />
+                  <inertial pos="0.0156351015252 0.0016455733104 -0.041267245448" mass="1.10989629171" fullinertia="0.00141304275744 0.0046583848327 0.00485839970552 -0.000344722692033 0.000230866197626 2.42675219257e-05" />
+                  <geom type="mesh" mesh="L_FOOT_graphite" name="L_FOOT_graphite" material="L_FOOT_graphite" group="2" contype="0" conaffinity="0" density="0" />
+                  <geom type="mesh" mesh="L_FOOT_navy" name="L_FOOT_navy" material="L_FOOT_navy" group="2" contype="0" conaffinity="0" density="0" />
+                  <geom type="mesh" mesh="L_FOOT_gunmetal" name="L_FOOT_gunmetal" material="L_FOOT_gunmetal" group="2" contype="0" conaffinity="0" density="0" />
+                  <geom type="box" size="0.0251563345904 0.0397498819881 0.006" name="L_FOOT_c0" pos="-0.0574397956749 -0.00603717007089 -0.062577311933" euler="0 0 0.104719754892" rgba=".2 .4 .6 0" group="3" friction=".9 .01 .001" condim="3" />
+                  <geom type="box" size="0.0445736423529 0.0440812846802 0.006" name="L_FOOT_c1" pos="0.0641312863041 0.00674081905998 -0.062577311933" euler="0 0 0.104719754892" rgba=".2 .4 .6 0" group="3" friction=".9 .01 .001" condim="3" />
+                  <geom type="box" size="0.1055 0.0465 0.026" name="L_FOOT_c2" pos="0.0159123503263 0.00167245540866 -0.030577311933" euler="0 0 0.104719754892" rgba=".2 .4 .6 0" group="3" friction=".9 .01 .001" condim="3" />
+                  <geom type="box" size="0.049 0.0425 0.013" name="L_FOOT_c3" pos="0.00198904379078 0.000209056926082 0.006422688067" euler="0 0 0.104719754892" rgba=".2 .4 .6 0" group="3" friction=".9 .01 .001" condim="3" />
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="R_HIP_P_S" pos="0 -0.0425 0">
+        <joint type="hinge" name="right_hip_pitch" axis="0 -1 0" range="-0.523598775598 2.33874119767" armature="0.0" />
+        <inertial pos="-3.77656572789e-05 -0.0814111732587 -0.0859819369818" mass="2.13491040585" fullinertia="0.00801006605799 0.00729163419798 0.00508780695315 -2.74919859998e-05 -7.59045208141e-05 -0.0013878520094" />
+        <geom type="mesh" mesh="R_HIP_P_S_graphite" name="R_HIP_P_S_graphite" material="R_HIP_P_S_graphite" group="2" contype="0" conaffinity="0" density="0" />
+        <geom type="mesh" mesh="R_HIP_P_S_navy" name="R_HIP_P_S_navy" material="R_HIP_P_S_navy" group="2" contype="0" conaffinity="0" density="0" />
+        <geom type="mesh" mesh="R_HIP_P_S_gunmetal" name="R_HIP_P_S_gunmetal" material="R_HIP_P_S_gunmetal" group="2" contype="0" conaffinity="0" density="0" />
+        <geom type="box" size="0.066 0.042 0.0575" name="R_HIP_P_S_c0" pos="-0.001 -0.0915 -0.061" euler="0 0 0" rgba=".2 .4 .6 0" group="3" friction=".9 .01 .001" condim="3" />
+        <body name="R_HIP_R_S" pos="0 -0.09 -0.106">
+          <joint type="hinge" name="right_hip_roll" axis="1 0 0" range="-0.959931088597 0.209439510239" armature="0.0" />
+          <inertial pos="0.0121209962533 -0.000642952653838 -0.076315293209" mass="1.84331197382" fullinertia="0.00562516233417 0.00675955597995 0.00510459115272 1.0798981473e-05 -0.000832582407202 -3.30758172737e-05" />
+          <geom type="mesh" mesh="R_HIP_R_S_graphite" name="R_HIP_R_S_graphite" material="R_HIP_R_S_graphite" group="2" contype="0" conaffinity="0" density="0" />
+          <geom type="mesh" mesh="R_HIP_R_S_gunmetal" name="R_HIP_R_S_gunmetal" material="R_HIP_R_S_gunmetal" group="2" contype="0" conaffinity="0" density="0" />
+          <geom type="mesh" mesh="R_HIP_R_S_navy" name="R_HIP_R_S_navy" material="R_HIP_R_S_navy" group="2" contype="0" conaffinity="0" density="0" />
+          <geom type="box" size="0.0635 0.0635 0.0465" name="R_HIP_R_S_c0" pos="0 0.0005 -0.076" euler="0 0 -0.10471975512" rgba=".2 .4 .6 0" group="3" friction=".9 .01 .001" condim="3" />
+          <body name="R_HIP_Y_S" pos="0 0 -0.103">
+            <joint type="hinge" name="right_hip_yaw" axis="0 0 1" range="-0.610865238198 0.610865238198" armature="0.0" />
+            <inertial pos="0.00706979819512 -0.00325130556183 -0.129248765624" mass="6.13719788257" fullinertia="0.0585919829434 0.0645435447784 0.0271149068734 0.00081360837816 -0.00783087964894 -0.00105638996166" />
+            <geom type="mesh" mesh="R_HIP_Y_S_graphite" name="R_HIP_Y_S_graphite" material="R_HIP_Y_S_graphite" group="2" contype="0" conaffinity="0" density="0" />
+            <geom type="mesh" mesh="R_HIP_Y_S_navy" name="R_HIP_Y_S_navy" material="R_HIP_Y_S_navy" group="2" contype="0" conaffinity="0" density="0" />
+            <geom type="mesh" mesh="R_HIP_Y_S_gunmetal" name="R_HIP_Y_S_gunmetal" material="R_HIP_Y_S_gunmetal" group="2" contype="0" conaffinity="0" density="0" />
+            <geom type="mesh" mesh="R_HIP_Y_S_alloy" name="R_HIP_Y_S_alloy" material="R_HIP_Y_S_alloy" group="2" contype="0" conaffinity="0" density="0" />
+            <geom type="box" size="0.0795 0.0675 0.106" name="R_HIP_Y_S_c0" pos="-0.006 -0.0005 -0.125" euler="0 0.0523598775598 -0.10471975512" rgba=".2 .4 .6 0" group="3" friction=".9 .01 .001" condim="3" />
+            <geom type="box" size="0.06 0.0575 0.035" name="R_HIP_Y_S_c1" pos="-0.012 -0.0035 -0.245" euler="0 0 -0.10471975512" rgba=".2 .4 .6 0" group="3" friction=".9 .01 .001" condim="3" />
+            <body name="R_SHANK" pos="-0.028133315597 -0.004584381475 -0.2385">
+              <joint type="hinge" name="right_knee_pitch" axis="0.104528463041 0.994521895392 0" range="0 2.35619449019" armature="0.0" />
+              <inertial pos="0.0144582201886 -0.0266760876218 -0.261831139097" mass="5.85295522509" fullinertia="0.115298483941 0.117218247979 0.0175694144662 -0.000223187303489 -0.00680631921437 -0.00263732149903" />
+              <geom type="mesh" mesh="R_SHANK_navy" name="R_SHANK_navy" material="R_SHANK_navy" group="2" contype="0" conaffinity="0" density="0" />
+              <geom type="mesh" mesh="R_SHANK_gunmetal" name="R_SHANK_gunmetal" material="R_SHANK_gunmetal" group="2" contype="0" conaffinity="0" density="0" />
+              <geom type="mesh" mesh="R_SHANK_graphite" name="R_SHANK_graphite" material="R_SHANK_graphite" group="2" contype="0" conaffinity="0" density="0" />
+              <geom type="box" size="0.068 0.062 0.1085" name="R_SHANK_c0" pos="0.007133315597 -0.013915618525 -0.1625" euler="-0.0488692190558 0.0174532925199 -0.10471975512" rgba=".2 .4 .6 0" group="3" friction=".9 .01 .001" condim="3" />
+              <geom type="box" size="0.053 0.049 0.1025" name="R_SHANK_c1" pos="-0.002866684403 -0.022915618525 -0.3825" euler="-0.0349065850399 0.0349065850399 -0.10471975512" rgba=".2 .4 .6 0" group="3" friction=".9 .01 .001" condim="3" />
+              <body name="R_GIMBAL" pos="-0.009347882417 -0.026755140677 -0.538922688067">
+                <joint type="hinge" name="right_ankle_pitch" axis="0.104528463041 0.994521895392 0" range="-0.802851455917 0.261799387799" armature="0.0008194915622346758" />
+                <inertial pos="0.00224077356904 -0.000235524080086 8.587105918e-08" mass="0.210479523974" fullinertia="5.9500822741e-05 4.22444888788e-05 9.3234288792e-05 -1.83414734943e-06 -3.11304357255e-10 2.9603764832e-10" />
+                <geom type="mesh" mesh="R_GIMBAL_gunmetal" name="R_GIMBAL_gunmetal" material="R_GIMBAL_gunmetal" group="2" contype="0" conaffinity="0" density="0" />
+                <body name="R_FOOT" pos="0 0 0">
+                  <joint type="hinge" name="right_ankle_roll" axis="0.994521895392 -0.104528463041 0" range="-0.125663706144 0.125663706144" armature="0.0002588894231800088" />
+                  <inertial pos="0.0156363741214 -0.00164106232685 -0.0412672965366" mass="1.10990519179" fullinertia="0.00141312887172 0.00465840514824 0.00485851457253 0.000345065886046 0.000230867886822 -2.42685642171e-05" />
+                  <geom type="mesh" mesh="R_FOOT_graphite" name="R_FOOT_graphite" material="R_FOOT_graphite" group="2" contype="0" conaffinity="0" density="0" />
+                  <geom type="mesh" mesh="R_FOOT_navy" name="R_FOOT_navy" material="R_FOOT_navy" group="2" contype="0" conaffinity="0" density="0" />
+                  <geom type="mesh" mesh="R_FOOT_gunmetal" name="R_FOOT_gunmetal" material="R_FOOT_gunmetal" group="2" contype="0" conaffinity="0" density="0" />
+                  <geom type="box" size="0.0251563345904 0.0397498819881 0.006" name="R_FOOT_c0" pos="-0.0574397956749 0.00603717007089 -0.062577311933" euler="0 0 -0.104719754892" rgba=".2 .4 .6 0" group="3" friction=".9 .01 .001" condim="3" />
+                  <geom type="box" size="0.0445736423529 0.044081289823 0.006" name="R_FOOT_c1" pos="0.0641313584769 -0.00674013238226 -0.062577311933" euler="0 0 -0.104719754892" rgba=".2 .4 .6 0" group="3" friction=".9 .01 .001" condim="3" />
+                  <geom type="box" size="0.1055 0.0465 0.026" name="R_FOOT_c2" pos="0.0159123503263 -0.00167245540866 -0.030577311933" euler="0 0 -0.104719754892" rgba=".2 .4 .6 0" group="3" friction=".9 .01 .001" condim="3" />
+                  <geom type="box" size="0.049 0.0425 0.013" name="R_FOOT_c3" pos="0.00198904379078 -0.000209056926082 0.006422688067" euler="0 0 -0.104719754892" rgba=".2 .4 .6 0" group="3" friction=".9 .01 .001" condim="3" />
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="AXREV_WAIST_YAW" pos="-0.006 0 0.1560501">
+        <joint type="hinge" name="waist_yaw" axis="0 0 1" range="-0.209439510239 0.209439510239" armature="0.0" />
+        <inertial pos="0.00456789494659 -0.000150315247618 0.0405948005731" mass="2.38728041321" fullinertia="0.0113233170726 0.00383735323693 0.0112739332175 -2.26171135603e-06 2.46880511712e-05 2.07344188022e-06" />
+        <geom type="mesh" mesh="AXREV_WAIST_YAW_graphite" name="AXREV_WAIST_YAW_graphite" material="AXREV_WAIST_YAW_graphite" group="2" contype="0" conaffinity="0" density="0" />
+        <geom type="mesh" mesh="AXREV_WAIST_YAW_gunmetal" name="AXREV_WAIST_YAW_gunmetal" material="AXREV_WAIST_YAW_gunmetal" group="2" contype="0" conaffinity="0" density="0" />
+        <geom type="mesh" mesh="AXREV_WAIST_YAW_navy" name="AXREV_WAIST_YAW_navy" material="AXREV_WAIST_YAW_navy" group="2" contype="0" conaffinity="0" density="0" />
+        <geom type="box" size="0.0575 0.084 0.037" name="AXREV_WAIST_YAW_c0" pos="-0.001 0 0.0059499" euler="0 0 0" rgba=".2 .4 .6 0" group="3" friction=".9 .01 .001" condim="3" />
+        <body name="AXREV_WAIST_ROLL" pos="0 0 0.075999954">
+          <joint type="hinge" name="waist_roll" axis="1 0 0" range="-0.13962634016 0.13962634016" armature="0.000483030887498348" />
+          <inertial pos="4.59949746345e-09 3.03199725547e-07 6.18357054449e-09" mass="0.0800732014937" fullinertia="1.42469094951e-05 1.38502988529e-05 2.58870483254e-05 1.06459345485e-11 5.83418271139e-12 -9.55644832031e-11" />
+          <geom type="mesh" mesh="AXREV_WAIST_ROLL_graphite" name="AXREV_WAIST_ROLL_graphite" material="AXREV_WAIST_ROLL_graphite" group="2" contype="0" conaffinity="0" density="0" />
+          <body name="WAIST_P_S" pos="0 0 0">
+            <joint type="hinge" name="waist_pitch" axis="0 1 0" range="-0.13962634016 0.418879020479" armature="0.0003720294809634872" />
+            <inertial pos="-0.0398451696377 0.000126217063192 0.0889682801681" mass="11.2160870326" fullinertia="0.130608025874 0.129627543935 0.136457304452 0.000125537846438 -0.000513251360944 -0.000124072518355" />
+            <geom type="mesh" mesh="WAIST_P_S_graphite" name="WAIST_P_S_graphite" material="WAIST_P_S_graphite" group="2" contype="0" conaffinity="0" density="0" />
+            <geom type="mesh" mesh="WAIST_P_S_navy" name="WAIST_P_S_navy" material="WAIST_P_S_navy" group="2" contype="0" conaffinity="0" density="0" />
+            <geom type="mesh" mesh="WAIST_P_S_gunmetal" name="WAIST_P_S_gunmetal" material="WAIST_P_S_gunmetal" group="2" contype="0" conaffinity="0" density="0" />
+            <geom type="mesh" mesh="WAIST_P_S_blue" name="WAIST_P_S_blue" material="WAIST_P_S_blue" group="2" contype="0" conaffinity="0" density="0" />
+            <geom type="mesh" mesh="WAIST_P_S_red" name="WAIST_P_S_red" material="WAIST_P_S_red" group="2" contype="0" conaffinity="0" density="0" />
+            <geom type="box" size="0.1245 0.1405 0.081" name="WAIST_P_S_c0" pos="-0.016 0 0.097949946" euler="0 0 0" rgba=".2 .4 .6 0" group="3" friction=".9 .01 .001" condim="3" />
+            <geom type="box" size="0.089 0.1005 0.0325" name="WAIST_P_S_c1" pos="-0.022 0 0.212949946" euler="0 0 0" rgba=".2 .4 .6 0" group="3" friction=".9 .01 .001" condim="3" />
+            <body name="L_SHOULDER_P_S" pos="-0.0137 0.14822 0.077820046">
+              <joint type="hinge" name="left_shoulder_pitch" axis="0 0.996194728953 0.0871553899959" range="-1.65108147239 0.582939970166" armature="0.0" />
+              <inertial pos="-0.0200148828184 0.0706471867544 0.0317226319961" mass="1.62723120397" fullinertia="0.00750907235594 0.00799546560832 0.00880056945218 -0.000114300662249 -0.000564368747994 -0.00175859791954" />
+              <geom type="mesh" mesh="L_SHOULDER_P_S_graphite" name="L_SHOULDER_P_S_graphite" material="L_SHOULDER_P_S_graphite" group="2" contype="0" conaffinity="0" density="0" />
+              <geom type="mesh" mesh="L_SHOULDER_P_S_navy" name="L_SHOULDER_P_S_navy" material="L_SHOULDER_P_S_navy" group="2" contype="0" conaffinity="0" density="0" />
+              <geom type="mesh" mesh="L_SHOULDER_P_S_gunmetal" name="L_SHOULDER_P_S_gunmetal" material="L_SHOULDER_P_S_gunmetal" group="2" contype="0" conaffinity="0" density="0" />
+              <geom type="box" size="0.0875 0.0695 0.051" name="L_SHOULDER_P_S_c0" pos="-0.0023 0.09478 0.0591299" euler="0 0 0" rgba=".2 .4 .6 0" group="3" friction=".9 .01 .001" condim="3" />
+              <body name="L_SHOULDER_R_S" pos="-5.51000000115e-09 0.058775499981 0.00514210022">
+                <joint type="hinge" name="left_shoulder_roll" axis="0.996778878425 0.00698976900298 -0.0798937460341" range="-0.0767944870878 1.49400183971" armature="0.0" />
+                <inertial pos="0.00355786479071 0.0337119175523 -0.0812516729658" mass="1.60476145745" fullinertia="0.00615546504136 0.00646662592884 0.00371466861849 2.90225677309e-05 -0.000583348929457 0.00010168894028" />
+                <geom type="mesh" mesh="L_SHOULDER_R_S_graphite" name="L_SHOULDER_R_S_graphite" material="L_SHOULDER_R_S_graphite" group="2" contype="0" conaffinity="0" density="0" />
+                <geom type="mesh" mesh="L_SHOULDER_R_S_gunmetal" name="L_SHOULDER_R_S_gunmetal" material="L_SHOULDER_R_S_gunmetal" group="2" contype="0" conaffinity="0" density="0" />
+                <geom type="mesh" mesh="L_SHOULDER_R_S_navy" name="L_SHOULDER_R_S_navy" material="L_SHOULDER_R_S_navy" group="2" contype="0" conaffinity="0" density="0" />
+                <geom type="box" size="0.056 0.0475 0.065" name="L_SHOULDER_R_S_c0" pos="-0.00629999449 0.040004500019 -0.07101220022" euler="0.191986217719 0.0698131700798 0" rgba=".2 .4 .6 0" group="3" friction=".9 .01 .001" condim="3" />
+                <body name="L_SHOULDER_Y_S" pos="-0.011666199414 0.038916180594 -0.142146371742">
+                  <joint type="hinge" name="left_shoulder_yaw" axis="0.0796991149942 -0.197378348986 0.977082308928" range="-1.0471975512 1.0471975512" armature="0.0" />
+                  <inertial pos="-0.00162092704899 0.00449163712177 -0.0688656386106" mass="1.99969719768" fullinertia="0.00812874025851 0.00800482681382 0.00373205616603 6.08640237668e-05 -1.4038465498e-05 -0.000511713376174" />
+                  <geom type="mesh" mesh="L_SHOULDER_Y_S_navy" name="L_SHOULDER_Y_S_navy" material="L_SHOULDER_Y_S_navy" group="2" contype="0" conaffinity="0" density="0" />
+                  <geom type="mesh" mesh="L_SHOULDER_Y_S_graphite" name="L_SHOULDER_Y_S_graphite" material="L_SHOULDER_Y_S_graphite" group="2" contype="0" conaffinity="0" density="0" />
+                  <geom type="mesh" mesh="L_SHOULDER_Y_S_gunmetal" name="L_SHOULDER_Y_S_gunmetal" material="L_SHOULDER_Y_S_gunmetal" group="2" contype="0" conaffinity="0" density="0" />
+                  <geom type="box" size="0.05 0.0435 0.063" name="L_SHOULDER_Y_S_c0" pos="-0.000633795076 0.015088319425 -0.061865828478" euler="0.191986217719 0.0174532925199 0" rgba=".2 .4 .6 0" group="3" friction=".9 .01 .001" condim="3" />
+                  <body name="L_ELBOW_Y_S" pos="-0.000592343536 0.026222520941 -0.130262338866">
+                    <joint type="hinge" name="left_elbow_yaw" axis="0.0089397160002 0.980302469022 0.197299647004" range="-1.57079632679 0" armature="0.0" />
+                    <inertial pos="0.0121493931265 0.0275268273325 -0.0770288413765" mass="1.35617136392" fullinertia="0.00423939994739 0.00410204431337 0.00303187365899 -1.76415910272e-05 0.000529225722508 -0.000136069406942" />
+                    <geom type="mesh" mesh="L_ELBOW_Y_S_navy" name="L_ELBOW_Y_S_navy" material="L_ELBOW_Y_S_navy" group="2" contype="0" conaffinity="0" density="0" />
+                    <geom type="mesh" mesh="L_ELBOW_Y_S_graphite" name="L_ELBOW_Y_S_graphite" material="L_ELBOW_Y_S_graphite" group="2" contype="0" conaffinity="0" density="0" />
+                    <geom type="mesh" mesh="L_ELBOW_Y_S_gunmetal" name="L_ELBOW_Y_S_gunmetal" material="L_ELBOW_Y_S_gunmetal" group="2" contype="0" conaffinity="0" density="0" />
+                    <geom type="box" size="0.049 0.0515 0.0675" name="L_ELBOW_Y_S_c0" pos="0.00695854846 0.018865798484 -0.064603489612" euler="0.191986217719 -0.13962634016 0" rgba=".2 .4 .6 0" group="3" friction=".9 .01 .001" condim="3" />
+                    <body name="L_WRIST_R_S" pos="0.021795290845 0.024973218933 -0.125069203373">
+                      <joint type="hinge" name="left_wrist_roll" axis="0.244126453958 0.189197592968 -0.951108061838" range="-1.57079632679 1.57079632679" armature="0.0" />
+                      <inertial pos="0.013415739963 0.014412478766 -0.0406208423301" mass="0.505389260953" fullinertia="0.000659137861364 0.000554498653083 0.000502788673162 -2.26011946704e-05 2.47487062426e-05 4.19658200116e-05" />
+                      <geom type="mesh" mesh="L_WRIST_R_S_graphite" name="L_WRIST_R_S_graphite" material="L_WRIST_R_S_graphite" group="2" contype="0" conaffinity="0" density="0" />
+                      <geom type="mesh" mesh="L_WRIST_R_S_navy" name="L_WRIST_R_S_navy" material="L_WRIST_R_S_navy" group="2" contype="0" conaffinity="0" density="0" />
+                      <geom type="mesh" mesh="L_WRIST_R_S_gunmetal" name="L_WRIST_R_S_gunmetal" material="L_WRIST_R_S_gunmetal" group="2" contype="0" conaffinity="0" density="0" />
+                      <geom type="box" size="0.036 0.0365 0.0415" name="L_WRIST_R_S_c0" pos="0.007163257615 0.013892579551 -0.043534286239" euler="0.174532925199 -0.209439510239 0" rgba=".2 .4 .6 0" group="3" friction=".9 .01 .001" condim="3" />
+                      <body name="L_WRIST_P_S" pos="0.012886685508 -0.011049258764 -0.061974569119">
+                        <joint type="hinge" name="left_wrist_pitch" axis="0.0765609459978 0.973961491972 0.213395017994" range="-0.610865238198 0.610865238198" armature="0.0" />
+                        <inertial pos="0.0161695135757 0.0262114385718 -0.043217511137" mass="0.444117618605" fullinertia="0.000485057898767 0.000511636437849 0.000407102547537 -5.29694287358e-05 5.22195635737e-05 0.000107016263609" />
+                        <geom type="mesh" mesh="L_WRIST_P_S_graphite" name="L_WRIST_P_S_graphite" material="L_WRIST_P_S_graphite" group="2" contype="0" conaffinity="0" density="0" />
+                        <geom type="mesh" mesh="L_WRIST_P_S_gunmetal" name="L_WRIST_P_S_gunmetal" material="L_WRIST_P_S_gunmetal" group="2" contype="0" conaffinity="0" density="0" />
+                        <geom type="box" size="0.029 0.0285 0.023" name="L_WRIST_P_S_c0" pos="0.009276572107 0.039941838315 -0.03955971712" euler="0 0 0" rgba=".2 .4 .6 0" group="3" friction=".9 .01 .001" condim="3" />
+                        <body name="L_WRIST_Y_S" pos="-0.000699655121 0.035742287038 -0.055099903811">
+                          <joint type="hinge" name="left_wrist_yaw" axis="0.993004358221 -0.0937781900208 0.0717495340159" range="-0.785398163397 0.785398163397" armature="0.0" />
+                          <inertial pos="-0.0195021540412 0.0294492183415 -0.0921732765221" mass="1.29138971345" fullinertia="0.00564671301377 0.0059155821468 0.00145080334531 -5.37969108097e-06 0.000187024789008 0.00111380819877" />
+                          <geom type="mesh" mesh="L_WRIST_Y_S_gunmetal" name="L_WRIST_Y_S_gunmetal" material="L_WRIST_Y_S_gunmetal" group="2" contype="0" conaffinity="0" density="0" />
+                          <geom type="mesh" mesh="L_WRIST_Y_S_graphite" name="L_WRIST_Y_S_graphite" material="L_WRIST_Y_S_graphite" group="2" contype="0" conaffinity="0" density="0" />
+                          <geom type="box" size="0.037 0.037 0.043" name="L_WRIST_Y_S_c0" pos="-0.019023772772 0.032199551277 -0.097459813309" euler="0.13962634016 -0.0698131700798 0" rgba=".2 .4 .6 0" group="3" friction=".9 .01 .001" condim="3" />
+                          <geom type="box" size="0.048 0.026 0.0465" name="L_WRIST_Y_S_c1" pos="-0.011023772772 0.043199551277 -0.169459813309" euler="0.13962634016 -0.0349065850399 0" rgba=".2 .4 .6 0" group="3" friction=".9 .01 .001" condim="3" />
+                        </body>
+                      </body>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+            <body name="R_SHOULDER_P_S" pos="-0.0137 -0.14822 0.077820046">
+              <joint type="hinge" name="right_shoulder_pitch" axis="0 0.996194728953 -0.0871553899959" range="-1.65108147239 0.582939970166" armature="0.0" />
+              <inertial pos="-0.0194782775885 -0.070937255426 0.0313262529782" mass="1.62928127423" fullinertia="0.00755776087958 0.00802085186354 0.00878347790566 1.67372368886e-05 -0.000544676284993 0.00179847424361" />
+              <geom type="mesh" mesh="R_SHOULDER_P_S_graphite" name="R_SHOULDER_P_S_graphite" material="R_SHOULDER_P_S_graphite" group="2" contype="0" conaffinity="0" density="0" />
+              <geom type="mesh" mesh="R_SHOULDER_P_S_navy" name="R_SHOULDER_P_S_navy" material="R_SHOULDER_P_S_navy" group="2" contype="0" conaffinity="0" density="0" />
+              <geom type="mesh" mesh="R_SHOULDER_P_S_gunmetal" name="R_SHOULDER_P_S_gunmetal" material="R_SHOULDER_P_S_gunmetal" group="2" contype="0" conaffinity="0" density="0" />
+              <geom type="box" size="0.0875 0.0695 0.051" name="R_SHOULDER_P_S_c0" pos="-0.0023 -0.09478 0.0591299" euler="0 0 0" rgba=".2 .4 .6 0" group="3" friction=".9 .01 .001" condim="3" />
+              <body name="R_SHOULDER_R_S" pos="-5.51000000115e-09 -0.058775499981 0.00514210022">
+                <joint type="hinge" name="right_shoulder_roll" axis="0.996778878425 -0.00698976900298 -0.0798937460341" range="-1.49400183971 0.0767944870878" armature="0.0" />
+                <inertial pos="0.0040021769942 -0.0325723276599 -0.0806188495316" mass="1.63887715422" fullinertia="0.00639698390866 0.00661008947143 0.00391065360924 -4.12413021747e-05 -0.000606618888017 -0.00020423871286" />
+                <geom type="mesh" mesh="R_SHOULDER_R_S_graphite" name="R_SHOULDER_R_S_graphite" material="R_SHOULDER_R_S_graphite" group="2" contype="0" conaffinity="0" density="0" />
+                <geom type="mesh" mesh="R_SHOULDER_R_S_gunmetal" name="R_SHOULDER_R_S_gunmetal" material="R_SHOULDER_R_S_gunmetal" group="2" contype="0" conaffinity="0" density="0" />
+                <geom type="mesh" mesh="R_SHOULDER_R_S_navy" name="R_SHOULDER_R_S_navy" material="R_SHOULDER_R_S_navy" group="2" contype="0" conaffinity="0" density="0" />
+                <geom type="box" size="0.056 0.0475 0.065" name="R_SHOULDER_R_S_c0" pos="-0.00629999449 -0.040004500019 -0.07101220022" euler="-0.191986217719 0.0698131700798 0" rgba=".2 .4 .6 0" group="3" friction=".9 .01 .001" condim="3" />
+                <body name="R_SHOULDER_Y_S" pos="-0.011666221978 -0.038916331613 -0.142146640041">
+                  <joint type="hinge" name="right_shoulder_yaw" axis="0.0796991149942 0.197378348986 0.977082308928" range="-1.0471975512 1.0471975512" armature="0.0" />
+                  <inertial pos="-0.00107207257901 -0.00470363470177 -0.0687826095186" mass="1.98126320087" fullinertia="0.0080504658688 0.00788828091053 0.00365279535205 -6.19187958758e-05 -4.15976739535e-05 0.000487001222042" />
+                  <geom type="mesh" mesh="R_SHOULDER_Y_S_navy" name="R_SHOULDER_Y_S_navy" material="R_SHOULDER_Y_S_navy" group="2" contype="0" conaffinity="0" density="0" />
+                  <geom type="mesh" mesh="R_SHOULDER_Y_S_graphite" name="R_SHOULDER_Y_S_graphite" material="R_SHOULDER_Y_S_graphite" group="2" contype="0" conaffinity="0" density="0" />
+                  <geom type="mesh" mesh="R_SHOULDER_Y_S_gunmetal" name="R_SHOULDER_Y_S_gunmetal" material="R_SHOULDER_Y_S_gunmetal" group="2" contype="0" conaffinity="0" density="0" />
+                  <geom type="box" size="0.05 0.0435 0.063" name="R_SHOULDER_Y_S_c0" pos="-0.000633772512 -0.015088168406 -0.061865560179" euler="-0.191986217719 0.0174532925199 0" rgba=".2 .4 .6 0" group="3" friction=".9 .01 .001" condim="3" />
+                  <body name="R_ELBOW_Y_S" pos="-0.000632193653 -0.026321215959 -0.130750886492">
+                    <joint type="hinge" name="right_elbow_yaw" axis="-0.0089397160002 0.980302469022 -0.197299647004" range="-1.57079632679 0" armature="0.0" />
+                    <inertial pos="0.0125026493411 -0.0280921637793 -0.0770916431697" mass="1.35308245571" fullinertia="0.00419743774051 0.00406672002007 0.00299361459777 8.57623214852e-06 0.000497551476179 0.000132207390605" />
+                    <geom type="mesh" mesh="R_ELBOW_Y_S_navy" name="R_ELBOW_Y_S_navy" material="R_ELBOW_Y_S_navy" group="2" contype="0" conaffinity="0" density="0" />
+                    <geom type="mesh" mesh="R_ELBOW_Y_S_graphite" name="R_ELBOW_Y_S_graphite" material="R_ELBOW_Y_S_graphite" group="2" contype="0" conaffinity="0" density="0" />
+                    <geom type="mesh" mesh="R_ELBOW_Y_S_gunmetal" name="R_ELBOW_Y_S_gunmetal" material="R_ELBOW_Y_S_gunmetal" group="2" contype="0" conaffinity="0" density="0" />
+                    <geom type="box" size="0.049 0.0515 0.0675" name="R_ELBOW_Y_S_c0" pos="0.006998421141 -0.018766952447 -0.064114673687" euler="-0.191986217719 -0.13962634016 0" rgba=".2 .4 .6 0" group="3" friction=".9 .01 .001" condim="3" />
+                    <body name="R_WRIST_R_S" pos="0.021795290945 -0.024973166331 -0.125069185103">
+                      <joint type="hinge" name="right_wrist_roll" axis="0.244126453958 -0.189197592968 -0.951108061838" range="-1.57079632679 1.57079632679" armature="0.0" />
+                      <inertial pos="0.0141627598051 -0.0144873612454 -0.041858881663" mass="0.510122817386" fullinertia="0.000698974875654 0.000589550620849 0.000506497475098 4.93777890953e-05 3.62209609921e-05 -8.16971698903e-05" />
+                      <geom type="mesh" mesh="R_WRIST_R_S_graphite" name="R_WRIST_R_S_graphite" material="R_WRIST_R_S_graphite" group="2" contype="0" conaffinity="0" density="0" />
+                      <geom type="mesh" mesh="R_WRIST_R_S_navy" name="R_WRIST_R_S_navy" material="R_WRIST_R_S_navy" group="2" contype="0" conaffinity="0" density="0" />
+                      <geom type="mesh" mesh="R_WRIST_R_S_gunmetal" name="R_WRIST_R_S_gunmetal" material="R_WRIST_R_S_gunmetal" group="2" contype="0" conaffinity="0" density="0" />
+                      <geom type="box" size="0.036 0.0365 0.0415" name="R_WRIST_R_S_c0" pos="0.007203130196 -0.013793786116 -0.043045488584" euler="-0.174532925199 -0.209439510239 0" rgba=".2 .4 .6 0" group="3" friction=".9 .01 .001" condim="3" />
+                      <body name="R_WRIST_P_S" pos="0.012886685509 0.011049258764 -0.061974569118">
+                        <joint type="hinge" name="right_wrist_pitch" axis="-0.0765609459978 0.973961491972 -0.213395017994" range="-0.610865238198 0.610865238198" armature="0.0" />
+                        <inertial pos="0.0158330441611 -0.0256017089113 -0.0432682904177" mass="0.44285598686" fullinertia="0.000479194055231 0.000503238360907 0.000394841122217 4.34111058452e-05 5.36334686869e-05 -0.000107081899042" />
+                        <geom type="mesh" mesh="R_WRIST_P_S_graphite" name="R_WRIST_P_S_graphite" material="R_WRIST_P_S_graphite" group="2" contype="0" conaffinity="0" density="0" />
+                        <geom type="mesh" mesh="R_WRIST_P_S_gunmetal" name="R_WRIST_P_S_gunmetal" material="R_WRIST_P_S_gunmetal" group="2" contype="0" conaffinity="0" density="0" />
+                        <geom type="box" size="0.029 0.0285 0.023" name="R_WRIST_P_S_c0" pos="0.009316444687 -0.03984304488 -0.039070919466" euler="0 0 0" rgba=".2 .4 .6 0" group="3" friction=".9 .01 .001" condim="3" />
+                        <body name="R_WRIST_Y_S" pos="-0.000699655122 -0.035742287038 -0.055099903812">
+                          <joint type="hinge" name="right_wrist_yaw" axis="0.993004358221 0.0937781900208 0.0717495340159" range="-0.785398163397 0.785398163397" armature="0.0" />
+                          <inertial pos="-0.0195019664614 -0.0294511207051 -0.0921733222755" mass="1.29138946875" fullinertia="0.00564656425675 0.00591557480921 0.00145066062104 5.36832933205e-06 0.000187002849248 -0.00111357601584" />
+                          <geom type="mesh" mesh="R_WRIST_Y_S_gunmetal" name="R_WRIST_Y_S_gunmetal" material="R_WRIST_Y_S_gunmetal" group="2" contype="0" conaffinity="0" density="0" />
+                          <geom type="mesh" mesh="R_WRIST_Y_S_graphite" name="R_WRIST_Y_S_graphite" material="R_WRIST_Y_S_graphite" group="2" contype="0" conaffinity="0" density="0" />
+                          <geom type="box" size="0.037 0.037 0.043" name="R_WRIST_Y_S_c0" pos="-0.018983900191 -0.032100757842 -0.096971015654" euler="-0.13962634016 -0.0698131700798 0" rgba=".2 .4 .6 0" group="3" friction=".9 .01 .001" condim="3" />
+                          <geom type="box" size="0.048 0.026 0.0465" name="R_WRIST_Y_S_c1" pos="-0.010983900191 -0.043100757842 -0.168971015654" euler="-0.13962634016 -0.0349065850399 0" rgba=".2 .4 .6 0" group="3" friction=".9 .01 .001" condim="3" />
+                        </body>
+                      </body>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+            <body name="R09_NECK_YAW_YOKE" pos="-0.0137 0 0.302">
+              <joint type="hinge" name="neck_yaw" axis="0 0 1" range="-0.279252680319 0.279252680319" armature="7.672188676562455e-05" />
+              <inertial pos="2.60234588604e-07 1.70842679581e-06 -0.0103654273395" mass="0.0359154501415" fullinertia="7.37856212812e-06 2.67106650472e-06 7.36992910126e-06 -1.15278553476e-12 5.02009025438e-11 -6.44538089614e-10" />
+              <geom type="mesh" mesh="R09_NECK_YAW_YOKE_gunmetal" name="R09_NECK_YAW_YOKE_gunmetal" material="R09_NECK_YAW_YOKE_gunmetal" group="2" contype="0" conaffinity="0" density="0" />
+              <body name="R09_NECK_PLATFORM" pos="0 0 0">
+                <joint type="hinge" name="neck_pitch" axis="0 1 0" range="-0.13962634016 0.13962634016" armature="2.3876709687070327e-05" />
+                <inertial pos="0.0266027435805 0.000301802278977 0.0481516132754" mass="1.4456573532" fullinertia="0.00663198024883 0.00928662809423 0.0116920761295 -2.01178986634e-05 0.00111567301824 7.69387307252e-06" />
+                <geom type="mesh" mesh="R09_NECK_PLATFORM_navy" name="R09_NECK_PLATFORM_navy" material="R09_NECK_PLATFORM_navy" group="2" contype="0" conaffinity="0" density="0" />
+                <geom type="mesh" mesh="R09_NECK_PLATFORM_graphite" name="R09_NECK_PLATFORM_graphite" material="R09_NECK_PLATFORM_graphite" group="2" contype="0" conaffinity="0" density="0" />
+                <geom type="mesh" mesh="R09_NECK_PLATFORM_glass" name="R09_NECK_PLATFORM_glass" material="R09_NECK_PLATFORM_glass" group="2" contype="0" conaffinity="0" density="0" />
+                <geom type="mesh" mesh="R09_NECK_PLATFORM_gunmetal" name="R09_NECK_PLATFORM_gunmetal" material="R09_NECK_PLATFORM_gunmetal" group="2" contype="0" conaffinity="0" density="0" />
+                <geom type="box" size="0.109 0.0885 0.066" name="R09_NECK_PLATFORM_c0" pos="0.0197 0 0.065949946" euler="0 0 0" rgba=".2 .4 .6 0" group="3" friction=".9 .01 .001" condim="3" />
+              </body>
+            </body>
+            <site name="imu_chest" pos="0.0275 0 0.120949946" quat="0.707106781187 0 0 -0.707106781187" size=".002" rgba="0 0 0 0" />
+          </body>
+        </body>
+      </body>
+      <site name="imu_base" pos="0.034 0 -0.091" quat="0.707106781187 0 0 -0.707106781187" size=".002" rgba="0 0 0 0" />
+    </body>
+  </worldbody>
+  <actuator>
+    <motor name="left_hip_pitch" joint="left_hip_pitch" gear="1" ctrllimited="true" ctrlrange="-60 60" />
+    <motor name="left_hip_roll" joint="left_hip_roll" gear="1" ctrllimited="true" ctrlrange="-60 60" />
+    <motor name="left_hip_yaw" joint="left_hip_yaw" gear="1" ctrllimited="true" ctrlrange="-33 33" />
+    <motor name="left_knee_pitch" joint="left_knee_pitch" gear="1" ctrllimited="true" ctrlrange="-60 60" />
+    <motor name="left_ankle_pitch" joint="left_ankle_pitch" gear="1" ctrllimited="true" ctrlrange="-28.9255562966 28.9255562966" />
+    <motor name="left_ankle_roll" joint="left_ankle_roll" gear="1" ctrllimited="true" ctrlrange="-16.2881457675 16.2881457675" />
+    <motor name="right_hip_pitch" joint="right_hip_pitch" gear="1" ctrllimited="true" ctrlrange="-60 60" />
+    <motor name="right_hip_roll" joint="right_hip_roll" gear="1" ctrllimited="true" ctrlrange="-60 60" />
+    <motor name="right_hip_yaw" joint="right_hip_yaw" gear="1" ctrllimited="true" ctrlrange="-33 33" />
+    <motor name="right_knee_pitch" joint="right_knee_pitch" gear="1" ctrllimited="true" ctrlrange="-60 60" />
+    <motor name="right_ankle_pitch" joint="right_ankle_pitch" gear="1" ctrllimited="true" ctrlrange="-28.9255559741 28.9255559741" />
+    <motor name="right_ankle_roll" joint="right_ankle_roll" gear="1" ctrllimited="true" ctrlrange="-16.2881458068 16.2881458068" />
+    <motor name="waist_yaw" joint="waist_yaw" gear="1" ctrllimited="true" ctrlrange="-25 25" />
+    <motor name="waist_roll" joint="waist_roll" gear="1" ctrllimited="true" ctrlrange="-23.5498005918 23.5498005918" />
+    <motor name="waist_pitch" joint="waist_pitch" gear="1" ctrllimited="true" ctrlrange="-22.7313882067 22.7313882067" />
+    <motor name="left_shoulder_pitch" joint="left_shoulder_pitch" gear="1" ctrllimited="true" ctrlrange="-25 25" />
+    <motor name="left_shoulder_roll" joint="left_shoulder_roll" gear="1" ctrllimited="true" ctrlrange="-25 25" />
+    <motor name="left_shoulder_yaw" joint="left_shoulder_yaw" gear="1" ctrllimited="true" ctrlrange="-25 25" />
+    <motor name="left_elbow_yaw" joint="left_elbow_yaw" gear="1" ctrllimited="true" ctrlrange="-25 25" />
+    <motor name="left_wrist_roll" joint="left_wrist_roll" gear="1" ctrllimited="true" ctrlrange="-25 25" />
+    <motor name="left_wrist_pitch" joint="left_wrist_pitch" gear="1" ctrllimited="true" ctrlrange="-6 6" />
+    <motor name="left_wrist_yaw" joint="left_wrist_yaw" gear="1" ctrllimited="true" ctrlrange="-6 6" />
+    <motor name="right_shoulder_pitch" joint="right_shoulder_pitch" gear="1" ctrllimited="true" ctrlrange="-25 25" />
+    <motor name="right_shoulder_roll" joint="right_shoulder_roll" gear="1" ctrllimited="true" ctrlrange="-25 25" />
+    <motor name="right_shoulder_yaw" joint="right_shoulder_yaw" gear="1" ctrllimited="true" ctrlrange="-25 25" />
+    <motor name="right_elbow_yaw" joint="right_elbow_yaw" gear="1" ctrllimited="true" ctrlrange="-25 25" />
+    <motor name="right_wrist_roll" joint="right_wrist_roll" gear="1" ctrllimited="true" ctrlrange="-25 25" />
+    <motor name="right_wrist_pitch" joint="right_wrist_pitch" gear="1" ctrllimited="true" ctrlrange="-6 6" />
+    <motor name="right_wrist_yaw" joint="right_wrist_yaw" gear="1" ctrllimited="true" ctrlrange="-6 6" />
+    <motor name="neck_yaw" joint="neck_yaw" gear="1" ctrllimited="true" ctrlrange="-2.20450562386 2.20450562386" />
+    <motor name="neck_pitch" joint="neck_pitch" gear="1" ctrllimited="true" ctrlrange="-1.72847478532 1.72847478532" />
+  </actuator>
+  <sensor>
+    <accelerometer name="imu_base_accelerometer" site="imu_base" />
+    <gyro name="imu_base_gyro" site="imu_base" />
+    <framequat name="imu_base_framequat" objtype="site" objname="imu_base" />
+    <accelerometer name="imu_chest_accelerometer" site="imu_chest" />
+    <gyro name="imu_chest_gyro" site="imu_chest" />
+    <framequat name="imu_chest_framequat" objtype="site" objname="imu_chest" />
+  </sensor>
+</mujoco>

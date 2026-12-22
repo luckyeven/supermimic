@@ -50,6 +50,15 @@ class WorldModelEnv:
     rewards = {name: manager.get_term_cfg(name) for name in manager.active_terms}
     dt = unwrapped.step_dt if unwrapped.cfg.scale_rewards_by_dt else 1.0
     limits = unwrapped.scene["robot"].data.soft_joint_pos_limits[0]
+    # Optional terms must shape the differentiable rollout as well as the
+    # real return sampler. Use the same link states and time index for both.
+    self._body_costs = []
+    for name, term in list(rewards.items()):
+      if hasattr(term.func, "from_bodies"):
+        if term.weight > 0:
+          raise ValueError("Additional body costs require nonpositive weights")
+        self._body_costs.append((dt * term.weight, term.func.from_bodies))
+        del rewards[name]
     self._reward = functools.partial(tracking_reward, rewards, limits, dt)
     # Analytic per-step reward ceiling: positive tracking-reward weights, dt-scaled.
     self.max_step_reward = dt * sum(
@@ -97,14 +106,17 @@ class WorldModelEnv:
     )
     self.joint_state = self.representation.joint_state(self.rep_state)
     term_prob = self._compute_term_prob(self.aux_state, *self._ref_body_state[:2])
+    bodies = self.representation.world_frame_bodies(self.aux_state, self.rep_state)
     rewards = self._reward(
       self.aux_state,
-      self.representation.world_frame_bodies(self.aux_state, self.rep_state),
+      bodies,
       self._ref_body_state,
       self.joint_state,
       actions,
       self.last_actions,
     )
+    for weight, cost in self._body_costs:
+      rewards = rewards + weight * cost(self.motion_times, bodies)
     self.last_actions = actions
 
     self._compute_commands()

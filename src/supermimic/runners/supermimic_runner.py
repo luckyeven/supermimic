@@ -1,29 +1,22 @@
 from __future__ import annotations
 
 import time
-from concurrent.futures import Future, ThreadPoolExecutor
-from dataclasses import asdict, dataclass, field
-from datetime import datetime
-from pathlib import Path
-from typing import TYPE_CHECKING, Annotated, Literal
+from dataclasses import dataclass, field
+from typing import TYPE_CHECKING, Literal
 
 import torch
-import tyro
-import wandb
 from tensordict import TensorDict
 
 from supermimic.envs.world_model_env import WorldModelEnv, sample_start
 from supermimic.learners.policy_learner import (
   ActorCriticPolicyLearner,
   ActorCriticPolicyLearnerCfg,
-  BpttPolicyLearner,
   BpttPolicyLearnerCfg,
 )
 from supermimic.learners.wm_learner import WorldModelLearner, WorldModelLearnerCfg
 from supermimic.models import Dynamics, MultiEncoderAE, build_mlp
 from supermimic.replay_buffer import FieldSpec, ReplayBuffer
 from supermimic.representations import StateRepresentation, create_representation
-from supermimic.runners.exporter import export_actor_as_onnx
 from supermimic.runners.reset_sampling import ReturnSampler, ReturnSamplerCfg
 from supermimic.sim_context import SimContext
 from supermimic.tasks.task_spec import (
@@ -36,19 +29,17 @@ from supermimic.utils.helpers import (
   unpack_obs_dims,
 )
 from supermimic.utils.logger import Logger
-from supermimic.utils.wandb_artifacts import download_model_dir, log_model_artifact
 
 if TYPE_CHECKING:
   from mjlab.rl import RslRlVecEnvWrapper
 
-BpttCfg = Annotated[BpttPolicyLearnerCfg, tyro.conf.subcommand(name="bptt")]
-ActorCriticCfg = Annotated[
-  ActorCriticPolicyLearnerCfg, tyro.conf.subcommand(name="actor-critic")
-]
+  from supermimic.runners.local_session import LocalSession
 
 
 @dataclass
 class SuperMimicRunnerCfg:
+  """Local B93 settings. Legacy W&B fields preserve serialized run configs."""
+
   wandb_project: str = "supermimic"
   run_name: str | None = None
   wandb_run_path: str | None = None
@@ -76,12 +67,14 @@ class SuperMimicRunnerCfg:
     default_factory=lambda: {"motion": 1.0, "velocity": 0.0}
   )
   """Fractional slot allocation per task. Must sum to 1.0."""
-  policy: BpttCfg | ActorCriticCfg = field(default_factory=ActorCriticCfg)
+  policy: BpttPolicyLearnerCfg | ActorCriticPolicyLearnerCfg = field(
+    default_factory=ActorCriticPolicyLearnerCfg
+  )
 
   sampling_mode: Literal["uniform", "adaptive", "start", "return"] = "return"
   """RSI reset distribution: 'return' (concentrate resets on the bins where the
   policy earns low return; see ReturnSampler) or one of mjlab's native modes.
-  train.py resolves this into the motion command's cfg before the env is built
+  train_b93.py resolves this into the motion command's cfg before the env is built
   ('return' drives mjlab's 'external' mode)."""
   return_sampler: ReturnSamplerCfg = field(default_factory=ReturnSamplerCfg)
 
@@ -97,14 +90,14 @@ class WorldModel:
   num_actions: int
 
   def bundle(self) -> dict:
-    """The ``world_model.pt`` contents."""
+    """The world_model entry in the local checkpoint."""
     return {
       "dynamics": self.dynamics.state_dict(),
       "sim_context": self.sim_context.state_dict(),
     }
 
   def load_bundle(self, bundle: dict) -> None:
-    """Load a ``world_model.pt`` bundle."""
+    """Restore the dynamics and simulation context together."""
     self.dynamics.load_state_dict(bundle["dynamics"])
     self.sim_context.load_state_dict(bundle["sim_context"])
 
@@ -193,15 +186,6 @@ def build_actor(
   ).to(device)
 
 
-def load_wandb_checkpoint(wandb_run_path: str, wm: WorldModel, device: str) -> None:
-  """Warm-start ``wm`` from another W&B run's world-model bundle."""
-  print(f"[INFO] Loading World Model from W&B: {wandb_run_path}")
-  run = wandb.Api().run(wandb_run_path)
-  wm.load_bundle(
-    torch.load(download_model_dir(run) / "world_model.pt", map_location=device)
-  )
-
-
 class Ratio:
   def __init__(self, ratio: float) -> None:
     self._ratio = ratio
@@ -235,13 +219,11 @@ class SuperMimicRunner:
     env: RslRlVecEnvWrapper,
     cfg: SuperMimicRunnerCfg,
     task_id: str,
-    registry_name: str | None = None,
     device: str = "cuda:0",
   ):
     self.env = env
     self.cfg = cfg
     self.task_id = task_id
-    self.registry_name = registry_name
     self.device = device
 
     self._init_common()
@@ -262,9 +244,6 @@ class SuperMimicRunner:
     self._sim_context = wm.sim_context
     self._num_goals = wm.num_goals
     self._num_actions = wm.num_actions
-
-    if self.cfg.wandb_run_path is not None:
-      load_wandb_checkpoint(self.cfg.wandb_run_path, wm, self.device)
 
     self.action_manager = self.env.unwrapped.action_manager
     self.motion_cmd = self.env.unwrapped.command_manager.get_term("motion")
@@ -384,45 +363,6 @@ class SuperMimicRunner:
     self._update_actor_normalization(actor_inputs)
     self._pending_norm_updates.clear()
 
-  def _create_log_dir(self) -> Path:
-    """Create and return a timestamped log directory."""
-    timestamp = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
-    log_dir = Path("logs", self.task_id, timestamp)
-    log_dir.mkdir(parents=True, exist_ok=True)
-    print(f"[INFO] Logging to {log_dir}")
-    return log_dir
-
-  def _init_wandb(self, log_dir: Path) -> None:
-    """Initialize the W&B run and link the registry artifacts."""
-    wandb_config = {
-      "env_cfg": asdict(self.env.cfg),
-      "runner_cfg": asdict(self.cfg),
-    }
-
-    default_name = f"{self.task_id}-{log_dir.name}"
-    wandb.init(
-      project=self.cfg.wandb_project,
-      name=self.cfg.run_name or default_name,
-      config=wandb_config,
-    )
-
-    if self.registry_name:
-      api = wandb.Api()
-      for name in self.registry_name.split(","):
-        name = name.strip()
-        if ":" not in name:
-          name = name + ":latest"
-        print(f"[INFO] Linking registry artifact: {name}")
-        artifact = api.artifact(name)
-        wandb.run.use_artifact(artifact)
-
-  def _cleanup(self) -> None:
-    """Close environment and finish W&B run."""
-    env_close_fn = getattr(self.env, "close", None)
-    if env_close_fn:
-      env_close_fn()
-    wandb.finish()
-
   def _init_policy(self) -> None:
     actor = build_actor(self.cfg, self._wm, self.device)
     self._active_task_specs = [
@@ -446,6 +386,8 @@ class SuperMimicRunner:
     ).to(self.device)
 
     policy_cfg = self.cfg.policy
+    if not isinstance(policy_cfg, ActorCriticPolicyLearnerCfg):
+      raise ValueError("B93 local checkpoints require both actor and critic")
 
     self.wm_env = WorldModelEnv(
       dynamics=self._dynamics,
@@ -461,14 +403,9 @@ class SuperMimicRunner:
 
     self._configure_reset_sampling()
 
-    if isinstance(policy_cfg, ActorCriticPolicyLearnerCfg):
-      self.policy_learner = ActorCriticPolicyLearner(
-        actor, critic, self.wm_env, policy_cfg, device=self.device
-      )
-    else:
-      self.policy_learner = BpttPolicyLearner(
-        actor, self.wm_env, policy_cfg, device=self.device
-      )
+    self.policy_learner = ActorCriticPolicyLearner(
+      actor, critic, self.wm_env, policy_cfg, device=self.device
+    )
 
   def _build_sim_obs_td(
     self,
@@ -540,7 +477,9 @@ class SuperMimicRunner:
       )
       self._advance_sim_history(next_obs["actor"].to(self.device), dones)
       terminated = self.env.unwrapped.termination_manager.terminated
-      self.logger.process_env_step(rewards, terminated, extras)
+      # End the episode statistics on a clip boundary too. The sampler below
+      # still distinguishes failures from clip ends and other truncations.
+      self.logger.process_env_step(rewards, dones.bool().reshape(-1), extras)
 
       if self._sampler is not None:
         # A failure on a step that also times out counts as the time-out.
@@ -565,10 +504,15 @@ class SuperMimicRunner:
     for actor_td in actor_inputs:
       self.policy_learner.actor.update_normalization(actor_td)
 
-  def run(self) -> None:
-    log_dir = self._create_log_dir()
-    self._init_wandb(log_dir)
+  def run(self, local: LocalSession) -> None:
+    """Use the same local session for checkpoint restores, metrics and saves."""
+    try:
+      local.bind(self)
+      self._train(local)
+    finally:
+      self.env.close()
 
+  def _train(self, local: LocalSession) -> None:
     self.env.reset()
     self._seed_sim_history()
 
@@ -587,11 +531,11 @@ class SuperMimicRunner:
     wm_learn_time = 0.0
     policy_learn_time = 0.0
     loss_dict: dict[str, torch.Tensor] = {}
-    log_count = 0
-    uploader = ThreadPoolExecutor(max_workers=1)
-    upload: Future | None = None
+    total_logs = (self.cfg.max_iterations - 1) // self.cfg.log_interval + 1
 
     for step in range(self.cfg.max_iterations):
+      local.publish(step)
+      local.observe(self.motion_cmd.time_steps)
       num_collected_steps += self.step()
 
       for _ in range(should_train(step)):
@@ -609,6 +553,8 @@ class SuperMimicRunner:
           for _ in range(self.cfg.policy.num_batches)
         )
 
+        data = local.count_batches(data, policy=False)
+        starts = local.count_batches(starts, policy=True)
         start_wm_time = time.time()
         wm_logs = self.world_model_learner.update(data)
         wm_learn_time += time.time() - start_wm_time
@@ -619,6 +565,7 @@ class SuperMimicRunner:
 
         loss_dict.update(wm_logs)
         loss_dict.update(policy_logs)
+        local.updates += 1
 
       if step % self.cfg.log_interval == 0:
         elapsed_time = time.time() - start_time
@@ -626,8 +573,8 @@ class SuperMimicRunner:
         collect_time = elapsed_time - total_train_time
 
         self.logger.log(
-          it=log_count,
-          total_it=self.cfg.max_iterations // self.cfg.log_interval,
+          it=step // self.cfg.log_interval,
+          total_it=total_logs,
           collect_time=collect_time,
           wm_learn_time=wm_learn_time,
           policy_learn_time=policy_learn_time,
@@ -635,40 +582,10 @@ class SuperMimicRunner:
           num_collected_steps=num_collected_steps,
         )
 
-        log_count += 1
         start_time = time.time()
         wm_learn_time = 0
         policy_learn_time = 0
         num_collected_steps = 0
 
-      if step % self.cfg.save_interval == 0:
-        assert wandb.run is not None  # _init_wandb ran before the loop
-        # The previous version must be logged before its files are overwritten.
-        if upload is not None:
-          upload.result()
-        world_model_path = str(log_dir / "world_model.pt")
-        actor_path = str(log_dir / "actor.pt")
-        torch.save(self._wm.bundle(), world_model_path)
-        torch.save(self.policy_learner.actor.state_dict(), actor_path)
-        checkpoint_files = [world_model_path, actor_path]
-        critic = getattr(self.policy_learner, "critic", None)
-        if critic is not None:
-          critic_path = str(log_dir / "critic.pt")
-          torch.save(critic.state_dict(), critic_path)
-          checkpoint_files.append(critic_path)
-        # Skip ONNX export on huge datasets.
-        if (
-          self._representation.actor_obs_mode == "proprio"
-          and self.motion.time_step_total <= 15_000
-        ):
-          checkpoint_files += export_actor_as_onnx(
-            actor=self.policy_learner.actor,
-            env=self.env.unwrapped,
-            path=str(log_dir),
-            run_name=wandb.run.name,
-            term_widths=self._representation.proprio_term_widths(self._num_actions),
-          )
-        upload = uploader.submit(log_model_artifact, checkpoint_files)
-
-    uploader.shutdown()
-    self._cleanup()
+      if local.after_step(step + 1, loss_dict):
+        break

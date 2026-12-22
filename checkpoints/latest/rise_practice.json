@@ -1,0 +1,19 @@
+{
+  "step": 482900,
+  "clips": [
+    "rise-front",
+    "rise-right",
+    "rise-left"
+  ],
+  "schedule": "fine-v1",
+  "level": [
+    42,
+    48,
+    48
+  ],
+  "stalls": [
+    0,
+    0,
+    0
+  ]
+}
