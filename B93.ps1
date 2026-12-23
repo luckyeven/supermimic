@@ -4,7 +4,11 @@ param(
     [string] $Action = "status",
     [ValidateRange(1, 10000000)] [int] $Iterations = 100000,
     [ValidateRange(1, 2048)] [int] $Envs = 1096,
-    [switch] $Gui
+    [switch] $Gui,
+    [switch] $Recovery,
+    [switch] $Flips,
+    [ValidateScript({ $_ -gt 0 -and ![double]::IsInfinity($_) })]
+    [double] $Hours
 )
 $ErrorActionPreference = 'Stop'
 $pointer = Join-Path $PSScriptRoot 'logs/B93-current.txt'
@@ -50,6 +54,11 @@ if ($Action -eq 'view') {
 if ($Action -in @('start', 'resume')) {
     $arguments = @('-d', 'Ubuntu', '--', 'bash', 'scripts/b93.sh', $Action, '--iterations', $Iterations, '--envs', $Envs)
     if ($Gui) { $arguments += '--gui' }
+    if ($Recovery) { $arguments += '--recovery' }
+    if ($Flips) { $arguments += '--flips' }
+    if ($PSBoundParameters.ContainsKey('Hours')) {
+        $arguments += @('--hours', $Hours.ToString([Globalization.CultureInfo]::InvariantCulture))
+    }
     $proc = Start-Process -FilePath 'wsl.exe' -WorkingDirectory $PSScriptRoot -WindowStyle Hidden -ArgumentList $arguments -PassThru
     for ($i=0; $i -lt 60; $i++) {
         Start-Sleep -Milliseconds 250
@@ -83,6 +92,9 @@ $status = Join-Path $dir 'status.json'
 if (Test-Path -LiteralPath $status) {
     $snapshot = Get-Content -LiteralPath $status -Raw -Encoding UTF8 | ConvertFrom-Json
     $snapshot | Format-List state,step,target,updates,samples_this_run,elapsed_s,peak_gpu_mib
+    if ($snapshot.duration_s) {
+        $snapshot | Format-List duration_s,remaining_s,end_reason
+    }
     Write-Output "Motions: $($snapshot.per_clip.PSObject.Properties.Name.Count)"
     Write-Output "Last update: $((Get-Item -LiteralPath $status).LastWriteTime)"
 }

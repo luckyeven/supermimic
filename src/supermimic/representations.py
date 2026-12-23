@@ -1,9 +1,4 @@
-"""State representations for the world model.
-
-Two representations are provided:
-- GenCoordRepresentation: generalized-coordinate (joint-space) representation
-- MaxCoordRepresentation: maximal-coordinate per-body representation
-"""
+"""Generalized-coordinate state and motion targets for the B93 world model."""
 
 from __future__ import annotations
 
@@ -28,29 +23,13 @@ if TYPE_CHECKING:
 
   from supermimic.sim_context import SimContext
 
-from supermimic.utils.analytic_ik import AnalyticIK
 from supermimic.utils.gencoord_helpers import (
   compute_gencoord_state,
   decompose_rep_state,
   infer_num_joints_from_state_dim,
   rep_state_dim_from_num_joints,
 )
-from supermimic.utils.helpers import (
-  quat_integrate,
-  quat_to_rot6d,
-  rodrigues_apply,
-  rodrigues_precompute,
-  rot6d_to_matrix,
-)
-from supermimic.utils.maxcoord_helpers import (
-  compute_maxcoord_rep_state,
-  decompose_maxcoord_rep_state,
-  maxcoord_full_state_dim,
-  maxcoord_prediction_dim,
-  maxcoord_rep_state_dim,
-  reconstruct_full_from_aux_and_rep,
-  world_frame_bodies,
-)
+from supermimic.utils.helpers import quat_integrate, quat_to_rot6d
 
 
 def create_representation(
@@ -63,19 +42,10 @@ def create_representation(
   actor_obs_mode: str,
 ) -> StateRepresentation:
   """Create a state representation wired up for training."""
-  if name == "gencoord":
-    num_joints = infer_num_joints_from_state_dim(full_state_dim)
-    rep: StateRepresentation = GenCoordRepresentation(num_joints, default_joint_pos)
-  elif name == "maxcoord":
-    if full_state_dim % 13 != 0:
-      raise ValueError(
-        f"Maxcoord full_state_dim ({full_state_dim}) must be divisible by 13"
-      )
-    rep = MaxCoordRepresentation(full_state_dim // 13, default_joint_pos)
-  else:
-    raise ValueError(
-      f"Unknown representation: {name}. Must be 'gencoord' or 'maxcoord'."
-    )
+  if name != "gencoord":
+    raise ValueError(f"B93 requires gencoord, got {name!r}")
+  num_joints = infer_num_joints_from_state_dim(full_state_dim)
+  rep = GenCoordRepresentation(num_joints, default_joint_pos)
   rep.actor_obs_mode = actor_obs_mode
   if actor_obs_mode == "proprio":
     rep.register_buffer(
@@ -107,24 +77,6 @@ PROPRIO_NOISE_HALF_WIDTHS: dict[str, float] = {
   "joint_vel": 0.5,
   "actions": 0.0,
 }
-
-
-def term_major_to_temporal(
-  flat: torch.Tensor, term_widths: list[int], history_length: int
-) -> torch.Tensor:
-  """Convert mjlab's term-major flat obs to a ``(B, H, sum(w_i))`` frame-major window.
-
-  Input layout ``[term0_t0..tH-1, term1_t0..tH-1, ...]`` is what the deployed
-  actor obs group emits; the decoder consumes frame-major. Applied at the ONNX
-  export boundary so deploy and training see the same window.
-  """
-  parts = []
-  off = 0
-  for w in term_widths:
-    chunk = flat[..., off : off + history_length * w]
-    parts.append(chunk.unflatten(-1, (history_length, w)))
-    off += history_length * w
-  return torch.cat(parts, dim=-1)
 
 
 def _root_loss_blocks(aux_state: torch.Tensor) -> dict[str, torch.Tensor]:
@@ -259,13 +211,6 @@ class StateRepresentation(nn.Module, ABC):
     Returns:
       (next_aux_state, next_rep_state)
     """
-    ...
-
-  @abstractmethod
-  def reconstruct_full_state(
-    self, aux_state: torch.Tensor, rep_state: torch.Tensor
-  ) -> torch.Tensor:
-    """Reconstruct full state from aux_state + rep_state (on-demand, for viz)."""
     ...
 
   @abstractmethod
@@ -466,19 +411,6 @@ class GenCoordRepresentation(StateRepresentation):
     )
     return next_aux, next_rep
 
-  def reconstruct_full_state(
-    self, aux_state: torch.Tensor, rep_state: torch.Tensor
-  ) -> torch.Tensor:
-    z, _, v_b, w_b, qj, vj = decompose_rep_state(rep_state)
-    root_pos = aux_state[..., :3]
-    root_quat = aux_state[..., 3:7]
-    # Override root Z with rep_state's z
-    root_pos = torch.cat([root_pos[..., :2], z], dim=-1)
-    v_global = quat_apply(root_quat, v_b)
-    w_global = quat_apply(root_quat, w_b)
-    parts = [root_pos, root_quat, qj, v_global, w_global, vj]
-    return torch.cat(parts, dim=-1)
-
   def loss_blocks(
     self, rep_state: torch.Tensor, aux_state: torch.Tensor
   ) -> dict[str, torch.Tensor]:
@@ -520,191 +452,3 @@ class GenCoordRepresentation(StateRepresentation):
     _, g_b, _, w_b, _, _ = decompose_rep_state(rep_state)
     qj, vj = joint_state.chunk(2, dim=-1)
     return torch.cat([g_b, w_b, qj - self._default_joint_pos, vj, last_action], dim=-1)
-
-
-class MaxCoordRepresentation(StateRepresentation):
-  """Maximal-coordinate per-body representation (following control_vae).
-
-  Full state: [body_pos(B*3), body_quat(B*4), body_lin_vel(B*3), body_ang_vel(B*3)]
-  Rep state:  [local_pos(B*3), local_rot_6d(B*6), local_vel(B*3), local_avel(B*3),
-               root_height(1), up_dir(3)]
-  Aux state:  [root_pos(3), root_quat(4)]
-  Prediction: [vel_delta(B*3), avel_delta(B*3)] in root body frame
-  """
-
-  LOSS_WEIGHT_CONFIG = {
-    **StateRepresentation.LOSS_WEIGHT_CONFIG,
-    "body_pos": "nominal_error_body_pos",
-    "body_rot": "nominal_error_body_rot",
-    "body_vel": "nominal_error_body_vel",
-    "body_avel": "nominal_error_body_avel",
-  }
-
-  def __init__(self, num_bodies: int, default_joint_pos: torch.Tensor):
-    super().__init__()
-    self.num_bodies = num_bodies
-    self.full_state_dim = maxcoord_full_state_dim(num_bodies)
-    self.rep_state_dim = maxcoord_rep_state_dim(num_bodies)
-    self.prediction_dim = maxcoord_prediction_dim(num_bodies)
-    self.num_joints = default_joint_pos.shape[0]
-    self.register_buffer("_default_joint_pos", default_joint_pos, persistent=False)
-    self.analytic_ik: AnalyticIK  # set by bind
-    self._encoder_bias: tuple[slice, SimContext] | None = None
-
-  def bind(self, env: ManagerBasedRlEnv, sim_context: SimContext) -> None:
-    robot = env.scene["robot"]
-    motion = env.command_manager.get_term("motion")
-    self.analytic_ik = AnalyticIK(
-      env.sim.mj_model,
-      robot.indexing.body_ids,
-      robot.indexing.joint_q_adr,
-      motion.body_indexes,
-      self._default_joint_pos.device,
-      self._default_joint_pos.dtype,
-    )
-    columns = sim_context.find("encoder_bias")
-    self._encoder_bias = None if columns is None else (columns, sim_context)
-
-  def represent(self, full_state: torch.Tensor) -> torch.Tensor:
-    flat = full_state.reshape(-1, self.full_state_dim)
-    rep = compute_maxcoord_rep_state(flat, self.num_bodies)
-    return rep.reshape(*full_state.shape[:-1], -1)
-
-  def extract_aux_state(self, full_state: torch.Tensor) -> torch.Tensor:
-    B = self.num_bodies
-    return torch.cat([full_state[..., :3], full_state[..., B * 3 : B * 3 + 4]], dim=-1)
-
-  def apply_prediction(
-    self,
-    aux_state: torch.Tensor,
-    curr_rep_state: torch.Tensor,
-    prediction: torch.Tensor,
-    dt: float,
-  ) -> tuple[torch.Tensor, torch.Tensor]:
-    """Integrate state by prediction deltas in root body frame.
-
-    Integrates positions and rotations in the current root frame,
-    then applies a frame-change rotation to the new root frame. Pose
-    updates weight the delta by ``substep_coeff`` to match how the sim
-    composes its substeps; velocity states advance by the full delta.
-    """
-    B = self.num_bodies
-    c = self.substep_coeff
-    root_pos = aux_state[..., :3]
-    root_quat = aux_state[..., 3:7]
-
-    local_pos, local_rot_6d, local_vel, local_avel, _, _ = decompose_maxcoord_rep_state(
-      curr_rep_state, B
-    )
-
-    # Prediction deltas (in root body frame)
-    dv_local = prediction[..., : B * 3].unflatten(-1, (B, 3))
-    dw_local = prediction[..., B * 3 : B * 6].unflatten(-1, (B, 3))
-
-    # --- Step 1: Apply deltas in local frame ---
-    next_vel = local_vel + dv_local
-    next_avel = local_avel + dw_local
-    pose_vel = local_vel + c * dv_local
-    pose_avel = local_avel + c * dw_local
-
-    # --- Step 2: Integrate in current root frame ---
-    # Positions (with drift correction: subtract root_pos_local)
-    root_pos_local = local_pos[..., 0:1, :]
-    rel_vel = pose_vel - pose_vel[..., 0:1, :]
-    next_pos = (local_pos - root_pos_local) + rel_vel * dt
-    # Rotations (per-body omega, shared trig for 2 rot6d cols)
-    k_body, cos_body, sin_body = rodrigues_precompute(pose_avel * dt)
-    cols = local_rot_6d.unflatten(-1, (3, 2))
-    c1_mid = rodrigues_apply(cols[..., 0], k_body, cos_body, sin_body)
-    c2_mid = rodrigues_apply(cols[..., 1], k_body, cos_body, sin_body)
-
-    # --- Step 3: Root pose in world frame (with drift correction) ---
-    next_root_pos = root_pos + quat_apply(
-      root_quat,
-      root_pos_local.squeeze(-2) + pose_vel[..., 0, :] * dt,
-    )
-    next_root_quat = quat_integrate(
-      root_quat, quat_apply(root_quat, pose_avel[..., 0, :]), dt
-    )
-
-    # --- Step 4: Frame change (old root → new root) ---
-    frame_omega = -pose_avel[..., 0:1, :] * dt
-    k_f, cos_f, sin_f = rodrigues_precompute(frame_omega)
-
-    next_local_pos = rodrigues_apply(next_pos, k_f, cos_f, sin_f)
-    next_local_vel = rodrigues_apply(next_vel, k_f, cos_f, sin_f)
-    next_local_avel = rodrigues_apply(next_avel, k_f, cos_f, sin_f)
-    next_local_rot_6d = torch.stack(
-      [
-        rodrigues_apply(c1_mid, k_f, cos_f, sin_f),
-        rodrigues_apply(c2_mid, k_f, cos_f, sin_f),
-      ],
-      dim=-1,
-    ).flatten(-2, -1)
-
-    # --- Step 5: Aux state & trailing fields ---
-    world_down = torch.zeros_like(next_root_pos)
-    world_down[..., 2] = -1.0
-    next_up_dir = quat_apply_inverse(next_root_quat, world_down)
-
-    next_aux = torch.cat([next_root_pos, next_root_quat], dim=-1)
-    next_rep = torch.cat(
-      [
-        next_local_pos.flatten(-2, -1),
-        next_local_rot_6d.flatten(-2, -1),
-        next_local_vel.flatten(-2, -1),
-        next_local_avel.flatten(-2, -1),
-        next_root_pos[..., 2:3],  # root_height
-        next_up_dir,
-      ],
-      dim=-1,
-    )
-    return next_aux, next_rep
-
-  def reconstruct_full_state(
-    self, aux_state: torch.Tensor, rep_state: torch.Tensor
-  ) -> torch.Tensor:
-    return reconstruct_full_from_aux_and_rep(aux_state, rep_state, self.num_bodies)
-
-  def loss_blocks(
-    self, rep_state: torch.Tensor, aux_state: torch.Tensor
-  ) -> dict[str, torch.Tensor]:
-    # Body 0 is the root: its pose is identically zero/identity and its twist is
-    # the root twist. root_height/up_dir also follow from the root pose. All of
-    # them are scored by root_pos/root_ori instead.
-    pos, rot_6d, vel, avel, _, _ = decompose_maxcoord_rep_state(
-      rep_state, self.num_bodies
-    )
-    return {
-      **_root_loss_blocks(aux_state),
-      "body_pos": pos[..., 1:, :].flatten(-2, -1),
-      "body_rot": rot_6d[..., 1:, :].flatten(-2, -1),
-      "body_vel": vel[..., 1:, :].flatten(-2, -1),
-      "body_avel": avel[..., 1:, :].flatten(-2, -1),
-    }
-
-  def world_frame_bodies(
-    self, aux_state: torch.Tensor, rep_state: torch.Tensor
-  ) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor]:
-    return world_frame_bodies(aux_state, rep_state, self.num_bodies)
-
-  def joint_state(self, rep_state: torch.Tensor) -> torch.Tensor:
-    _, rot6d, _, avel, _, _ = decompose_maxcoord_rep_state(rep_state, self.num_bodies)
-    return torch.cat(self.analytic_ik(rot6d_to_matrix(rot6d), avel), dim=-1)
-
-  def compute_wm_obs(
-    self,
-    rep_state: torch.Tensor,
-    joint_state: torch.Tensor,
-    last_action: torch.Tensor,
-    sim_ctx: torch.Tensor,
-  ) -> torch.Tensor:
-    _, _, _, avel, _, up_dir = decompose_maxcoord_rep_state(rep_state, self.num_bodies)
-    joint_pos, joint_vel = joint_state.chunk(2, dim=-1)
-    joint_pos_rel = joint_pos - self._default_joint_pos
-    if self._encoder_bias is not None:
-      columns, sim_context = self._encoder_bias
-      joint_pos_rel = joint_pos_rel + sim_context.denormalize(sim_ctx, columns)
-    return torch.cat(
-      [up_dir, avel[..., 0, :], joint_pos_rel, joint_vel, last_action], -1
-    )

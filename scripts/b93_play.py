@@ -1,6 +1,7 @@
 """Run a B93 checkpoint locally with live MuJoCo simulation and CPU inference."""
 
 import argparse
+import json
 import os
 import time
 from functools import lru_cache
@@ -16,6 +17,7 @@ import glfw
 import mujoco as mj
 import numpy as np
 from b93_play_policy import ROOT, Actor, Simulator, default_run
+from b93_turn import TurnJudge
 from PIL import Image, ImageDraw, ImageFont
 
 GROUPS = {
@@ -31,8 +33,9 @@ GROUPS = {
   "reception": "接待",
   "coordination": "协作",
   "work": "作业",
+  "flip": "翻腾",
 }
-GROUP_KEYS = ("1", "2", "3", "4", "5", "6", "7", "8", "9", "0", "F1", "F2")
+GROUP_KEYS = ("1", "2", "3", "4", "5", "6", "7", "8", "9", "0", "F1", "F2", "F3")
 GROUP_SHORTCUTS = dict(
   zip((getattr(glfw, "KEY_" + k) for k in GROUP_KEYS), GROUPS, strict=True)
 )
@@ -57,7 +60,18 @@ def font(size, bold=False):
   return ImageFont.truetype(str(path), size)
 
 
-FOUR = ["rise-front", "rise-right", "rise-left", "show-spin"]
+TURN_FAILURES = {
+  "short_turn": "空中未转满一周",
+  "missing_flight": "未检测到有效腾空",
+  "wrong_sequence": "前翻衔接异常",
+  "pre_rotation": "地面提前转体",
+  "inverted": "腾空倾角过大",
+  "reversal": "转体方向反复",
+  "overspin": "转体过量",
+  "nonfoot_contact": "非足部触地",
+  "landing_heading": "落地方向偏差",
+  "unstable_finish": "落地未站稳",
+}
 
 
 def viewer_model(path):
@@ -75,17 +89,11 @@ def viewer_model(path):
 
 
 class Play:
-  def __init__(self, folder=None, *, four=False):
+  def __init__(self, folder=None):
     self.folder = folder
     self.sim = Simulator(folder or default_run(), model_loader=viewer_model)
     self.fps = 1 / self.sim.cfg["dt"]
-    self.quick_four = four
-    clips = self.sim.cfg["clips"]
-    if four:
-      by_id = {c["id"]: c for c in clips}
-      self.clips = [by_id[k] for k in FOUR]
-    else:
-      self.clips = sorted(clips, key=lambda c: list(GROUPS).index(c["group"]))
+    self.clips = sorted(self.sim.cfg["clips"], key=lambda c: list(GROUPS).index(c["group"]))
     self.groups = {}
     for i, c in enumerate(self.clips):
       self.groups.setdefault(c["group"], i)
@@ -127,14 +135,19 @@ class Play:
 
   def reload(self):
     try:
-      actor = Actor((self.folder or default_run()) / "latest.pt", self.sim.cfg)
+      directory = self.folder or default_run()
+      cfg = json.loads((directory / "config.json").read_text(encoding="utf8"))
+      for key in ("task_id", "dataset", "source", "joints", "dt", "solver_iterations", "ls_iterations"):
+        if cfg[key] != self.sim.cfg[key]:
+          raise ValueError(f"Incompatible simulation setting: {key}")
+      actor = Actor(directory / "latest.pt", cfg)
       if actor.step < self.sim.actor.step:
         raise ValueError("Ignoring an older checkpoint")
     except Exception as exc:
       print(f"Could not reload policy: {exc}", flush=True)
       self.info = "新存档未就绪或配置不匹配，沿用当前权重"
       return
-    self.sim.actor = actor
+    self.sim.dir, self.sim.cfg, self.sim.actor = directory, cfg, actor
     self.info = ""
     self.select(self.index)
 
@@ -143,6 +156,9 @@ class Play:
     self.clip = self.clips[self.index]
     self.title = self.clip.get("title", "向前行走")
     self.sim.reset(self.clip["id"])
+    self.turn = TurnJudge(self.sim) if self.clip["id"] == "F07" else None
+    self.turn_report = None
+    self.previous_turn = None
     self.stop = None
     self.reason = ""
     self.err = 0.0
@@ -156,10 +172,13 @@ class Play:
   def tick(self):
     if self.frame + 1 == self.clip["frames"]:
       carry = self.subframe
+      # A terminal-only verdict could otherwise disappear after 20 ms.
+      previous = self.turn_label() if self.loop and self.turn is not None else None
       self.select(self.index if self.loop else self.index + 1)
+      self.previous_turn = previous
       self.subframe = carry
       return
-    q = self.sim.tick()
+    q = self.turn.tick() if self.turn is not None else self.sim.tick()
     r = self.sim.seq["ref"][self.frame]
     self.err = float(np.abs(q[7:] - r[7:]).mean() * 180 / np.pi)
     if self.stop is None:
@@ -168,7 +187,40 @@ class Play:
       if height or tilt:
         self.stop = self.frame
         self.reason = "高度、倾斜" if height and tilt else "高度" if height else "倾斜"
+    if self.turn is not None:
+      report = self.turn_report = self.turn.result()
+      missed = (report["phase"] == "landed" and not report["twist_pass"]) or (
+        report["phase"] == "finished" and not report["passed"]
+      )
+      if self.stop is None and missed:
+        self.stop = self.frame
+        self.reason = self.turn_failure()
     self.dirty = True
+
+  def turn_failure(self):
+    reasons = self.turn_report["reasons"]
+    return next((msg for code, msg in TURN_FAILURES.items() if code in reasons), "末跳未通过")
+
+  def turn_label(self):
+    r = self.turn_report
+    if not r or r["phase"] == "before":
+      if self.previous_turn is not None:
+        label, color = self.previous_turn
+        return "上一轮   ·   " + label, color
+      return "末跳目标 360°   ·   双脚离地开始计数", MUTED
+    # Never round an incomplete turn up to 360° in the display.
+    yaw = r["air_yaw_deg"]
+    degrees = yaw if r["twist_pass"] else np.trunc(yaw * 10) / 10
+    label = f"末跳空中净转角   {degrees:.1f}° / 360°"
+    if r["phase"] == "air":
+      return label + "   ·   腾空中", BLUE
+    if not r["twist_pass"]:
+      return label + "   ·   " + self.turn_failure(), AMBER
+    if r["phase"] != "finished":
+      return label + "   ·   检查落地", BLUE
+    if self.stop is not None or not r["passed"]:
+      return label + "   ·   整段未通过", AMBER
+    return label + "   ·   整段通过", BLUE
 
   def advance(self, delta):
     self.subframe += delta * self.fps * SPEEDS[self.speed]
@@ -186,10 +238,7 @@ class Play:
     elif key == glfw.KEY_F5:
       self.reload()
       self.paused = False
-    elif self.quick_four and glfw.KEY_1 <= key <= glfw.KEY_4:
-      self.select(key - glfw.KEY_1)
-      self.paused = False
-    elif not self.quick_four and key in GROUP_SHORTCUTS:
+    elif key in GROUP_SHORTCUTS:
       group = GROUP_SHORTCUTS[key]
       if group in self.groups:
         self.select(self.groups[group])
@@ -296,14 +345,18 @@ class Play:
       21,
       "mm",
     )
-    txt(
-      width // 2,
-      50,
-      f"第 {self.index + 1:02d} / {len(self.clips)} 段    ·    本机单环境    ·    标称参数",
-      MUTED,
-      15,
-      "mm",
-    )
+    if self.turn is not None:
+      label, color = self.turn_label()
+      txt(width // 2, 50, label, color, 15, "mm")
+    else:
+      txt(
+        width // 2,
+        50,
+        f"第 {self.index + 1:02d} / {len(self.clips)} 段    ·    本机单环境    ·    标称参数",
+        MUTED,
+        15,
+        "mm",
+      )
     txt(
       width - pad,
       24,
@@ -322,8 +375,9 @@ class Play:
       20,
       f"{self.frame / self.fps:.2f} / {(n - 1) / self.fps:.2f} s    ·    {self.frame} 帧",
     )
+    first = "首次未达标" if self.turn is not None else "首次超限"
     msg = self.info or (
-      f"首次超限   {self.stop / self.fps:.2f} s   {self.reason}"
+      f"{first}   {self.stop / self.fps:.2f} s   {self.reason}"
       if self.stop is not None
       else "当前未触发高度或倾斜阈值"
     )
@@ -348,11 +402,7 @@ class Play:
     txt(
       width // 2,
       60,
-      (
-        "1 俯卧起身    2 右翻起身    3 左翻起身    4 助跑回旋踢"
-        if self.quick_four
-        else group_legend(self.groups)
-      ),
+      group_legend(self.groups),
       TEXT,
       15,
       "mm",
@@ -456,10 +506,14 @@ if __name__ == "__main__":
     nargs="?",
     help="Directory containing latest.pt and config.json (default: latest run, then checkpoints/latest)",
   )
-  parser.add_argument(
-    "--four",
-    action="store_true",
-    help="Only the three recoveries and running spin kick",
-  )
+  parser.add_argument("--motion", help="Start at a motion ID from the manifest, e.g. F04")
+  parser.add_argument("--loop", action="store_true", help="Repeat the selected motion")
   args = parser.parse_args()
-  Play(args.folder, four=args.four).run()
+  player = Play(args.folder)
+  if args.motion:
+    indices = {clip["id"]: i for i, clip in enumerate(player.clips)}
+    if args.motion not in indices:
+      parser.error(f"Unknown motion {args.motion!r}. Available IDs: {', '.join(indices)}")
+    player.select(indices[args.motion])
+  player.loop = args.loop
+  player.run()

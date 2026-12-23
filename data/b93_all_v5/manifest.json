@@ -1306,13 +1306,452 @@
       "file": "W04.npz",
       "max_velocity_fraction": 0.20485480442062673,
       "max_grounded_gap_mm": 9.532255681402729e-05
+    },
+    {
+      "id": "F01",
+      "title": "前滚翻",
+      "frames": 193,
+      "duration_s": 3.84,
+      "sha256": "18c81f0458fa6113fbaa160cd4661468c75330dc0f3b95e6d8e53ada5746d666",
+      "phases": [
+        [
+          0,
+          "站稳预备"
+        ],
+        [
+          10,
+          "屈膝俯身"
+        ],
+        [
+          58,
+          "双手撑地"
+        ],
+        [
+          68,
+          "提髋收腿"
+        ],
+        [
+          81,
+          "沿肩背前滚"
+        ],
+        [
+          94,
+          "臀部着地"
+        ],
+        [
+          107,
+          "双手助撑"
+        ],
+        [
+          114,
+          "脚跟落地"
+        ],
+        [
+          136,
+          "伸膝起身"
+        ],
+        [
+          181,
+          "回到站姿"
+        ]
+      ],
+      "group": "flip",
+      "file": "F01.npz",
+      "max_velocity_fraction": 0.7238680728452019
+    },
+    {
+      "id": "F02",
+      "title": "后滚翻",
+      "frames": 185,
+      "duration_s": 3.68,
+      "sha256": "733b59ec2c7546378fa70ce704a5cb753983f70ee47f1433d1b2eba9226c9f54",
+      "phases": [
+        [
+          0,
+          "站稳预备"
+        ],
+        [
+          12,
+          "屈膝后坐"
+        ],
+        [
+          70,
+          "双手缓冲"
+        ],
+        [
+          77,
+          "臀部着地"
+        ],
+        [
+          88,
+          "沿背后滚"
+        ],
+        [
+          99,
+          "双手接撑"
+        ],
+        [
+          118,
+          "前脚掌落地"
+        ],
+        [
+          149,
+          "伸膝起身"
+        ],
+        [
+          175,
+          "回到站姿"
+        ]
+      ],
+      "group": "flip",
+      "file": "F02.npz",
+      "max_velocity_fraction": 0.8594499959125996
+    },
+    {
+      "id": "F03",
+      "title": "团身前空翻",
+      "frames": 185,
+      "duration_s": 3.68,
+      "sha256": "63c98ea364c9ba0895f905c2748b2cd2be04581d0e949e826d06b15cc8fbd9f4",
+      "phases": [
+        [
+          0,
+          "起势"
+        ],
+        [
+          18,
+          "摆臂"
+        ],
+        [
+          41,
+          "屈膝蓄力"
+        ],
+        [
+          65,
+          "蹬伸"
+        ],
+        [
+          71,
+          "离地"
+        ],
+        [
+          76,
+          "收膝"
+        ],
+        [
+          81,
+          "倒立位"
+        ],
+        [
+          91,
+          "展髋"
+        ],
+        [
+          97,
+          "落地"
+        ],
+        [
+          104,
+          "缓冲到底"
+        ],
+        [
+          114,
+          "回正"
+        ],
+        [
+          174,
+          "站稳"
+        ]
+      ],
+      "flight_frames": [
+        71,
+        97
+      ],
+      "group": "flip",
+      "file": "F03.npz",
+      "max_velocity_fraction": 0.9750002548048192
+    },
+    {
+      "id": "F04",
+      "title": "团身后空翻",
+      "frames": 194,
+      "duration_s": 3.86,
+      "sha256": "123bb7051eea5bb67da20e3cd750860854124acf51c542a8864a136f0e73b517",
+      "phases": [
+        [
+          0,
+          "起势"
+        ],
+        [
+          18,
+          "摆臂"
+        ],
+        [
+          41,
+          "屈膝蓄力"
+        ],
+        [
+          67,
+          "蹬伸"
+        ],
+        [
+          73,
+          "离地"
+        ],
+        [
+          78,
+          "收膝"
+        ],
+        [
+          89,
+          "倒立位"
+        ],
+        [
+          94,
+          "展髋"
+        ],
+        [
+          100,
+          "落地"
+        ],
+        [
+          108,
+          "缓冲到底"
+        ],
+        [
+          118,
+          "回正"
+        ],
+        [
+          183,
+          "站稳"
+        ]
+      ],
+      "flight_frames": [
+        73,
+        100
+      ],
+      "group": "flip",
+      "file": "F04.npz",
+      "max_velocity_fraction": 0.9750000769353095
+    },
+    {
+      "id": "F05",
+      "title": "左侧手翻",
+      "frames": 201,
+      "duration_s": 4.0,
+      "sha256": "e90c66107056e7a18f6f7a7b60a43de6b07cd081ce4a167b1dd208cfb830dd81",
+      "phases": [
+        [
+          0,
+          "站稳预备"
+        ],
+        [
+          20,
+          "屈膝展臂"
+        ],
+        [
+          39,
+          "右腿摆起"
+        ],
+        [
+          66,
+          "左手撑地"
+        ],
+        [
+          98,
+          "双手支撑分腿倒立"
+        ],
+        [
+          103,
+          "转至右手支撑"
+        ],
+        [
+          130,
+          "右脚落地"
+        ],
+        [
+          161,
+          "双脚站稳收臂"
+        ],
+        [
+          193,
+          "回到站姿"
+        ]
+      ],
+      "group": "flip",
+      "file": "F05.npz",
+      "max_velocity_fraction": 0.9544593591590977
+    },
+    {
+      "id": "F06",
+      "title": "右侧手翻",
+      "frames": 201,
+      "duration_s": 4.0,
+      "sha256": "c3196688910d20393da373ca0ec3c8b1855e0de9930fdf1311f9c97afc77e309",
+      "phases": [
+        [
+          0,
+          "站稳预备"
+        ],
+        [
+          20,
+          "屈膝展臂"
+        ],
+        [
+          39,
+          "左腿摆起"
+        ],
+        [
+          66,
+          "右手撑地"
+        ],
+        [
+          98,
+          "双手支撑分腿倒立"
+        ],
+        [
+          103,
+          "转至左手支撑"
+        ],
+        [
+          130,
+          "左脚落地"
+        ],
+        [
+          161,
+          "双脚站稳收臂"
+        ],
+        [
+          193,
+          "回到站姿"
+        ]
+      ],
+      "group": "flip",
+      "file": "F06.npz",
+      "max_velocity_fraction": 0.9544593591590977
+    },
+    {
+      "id": "F07",
+      "title": "助跑三连前空翻 · 前跃转体 360°",
+      "frames": 294,
+      "duration_s": 5.86,
+      "sha256": "50c7ade99173717a8c07d634c2e37209328cd9d769ddd09d51d909c91993b064",
+      "phases": [
+        [
+          0,
+          "起势"
+        ],
+        [
+          12,
+          "加速"
+        ],
+        [
+          55,
+          "跨步并脚"
+        ],
+        [
+          69,
+          "踏跳"
+        ],
+        [
+          80,
+          "第一翻"
+        ],
+        [
+          106,
+          "落地反弹"
+        ],
+        [
+          115,
+          "第二翻"
+        ],
+        [
+          141,
+          "再次蹬地"
+        ],
+        [
+          150,
+          "第三翻"
+        ],
+        [
+          176,
+          "借势前冲"
+        ],
+        [
+          187,
+          "转体起跳"
+        ],
+        [
+          201,
+          "收臂转体"
+        ],
+        [
+          215,
+          "双脚落地"
+        ],
+        [
+          218,
+          "缓冲"
+        ],
+        [
+          255,
+          "亮相"
+        ]
+      ],
+      "flight_ranges": [
+        [
+          80,
+          106
+        ],
+        [
+          115,
+          141
+        ],
+        [
+          150,
+          176
+        ],
+        [
+          187,
+          215
+        ]
+      ],
+      "punch_frame": 69,
+      "approach_contacts": [
+        [
+          "L",
+          0,
+          27
+        ],
+        [
+          "R",
+          0,
+          12
+        ],
+        [
+          "R",
+          29,
+          40
+        ],
+        [
+          "L",
+          43,
+          55
+        ]
+      ],
+      "group": "flip",
+      "file": "F07.npz",
+      "max_velocity_fraction": 0.977000693889856
     }
   ],
   "excluded": {},
   "notes": [
     "SI units, wxyz quaternions, world-frame root velocities. Events and contact spans use zero-based inclusive clip frames. Offset is the start of the 386-frame common sequence.",
     "Contacts describe box proximity within 1 micrometre. Self-overlap counts use active MJCF pairs only. Adjacent hard knee shells intersect in all three rises.",
-    "Simulation only. Prior effort screening found unresolved contacts and excess effort in the get-ups. Do not deploy these references on hardware."
+    "Simulation only. Prior effort screening found unresolved contacts and excess effort in the get-ups. Do not deploy these references on hardware.",
+    "F01-F06 are 50 Hz simulation references. Flight frames mark takeoff and landing. F03/F04 use the revised 0.52/0.54 s flights. No impact or actuator feasibility guarantee.",
+    "F07 is a 50 Hz simulation reference. flight_ranges lists three forward somersaults and a traveling 360-degree twist, with takeoff and landing frames inclusive. The approach contacts precede punch_frame. No hardware or impact validation."
   ],
-  "batch": "B93-02"
+  "batch": "B93-06"
 }

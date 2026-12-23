@@ -110,14 +110,6 @@ def _spec(visual: bool, assets=ASSETS) -> mujoco.MjSpec:
   return mujoco.MjSpec.from_string(ET.tostring(xml, encoding="unicode"))
 
 
-def train_spec() -> mujoco.MjSpec:
-  return _spec(False)
-
-
-def play_spec() -> mujoco.MjSpec:
-  return _spec(True)
-
-
 def xuandun_env_cfg(
   play: bool = False, *, assets=ASSETS, control=None
 ) -> ManagerBasedRlEnvCfg:

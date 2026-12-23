@@ -1,5 +1,5 @@
 {
-  "step": 482900,
+  "step": 674200,
   "clips": [
     "rise-front",
     "rise-right",
@@ -15,5 +15,6 @@
     0,
     0,
     0
-  ]
+  ],
+  "f07_stage_v4": 0
 }

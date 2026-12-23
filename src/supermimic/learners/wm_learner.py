@@ -28,19 +28,12 @@ class WorldModelLearnerCfg:
   batch_size: int = 2048
   horizon: int = 8
 
-  # Loss Weights (Bryson's Rule) — integrated root pose, both representations
+  # Loss weights (Bryson's rule) for root and joint states.
   nominal_error_root_pose_pos: float = 0.01
   nominal_error_root_pose_ori: float = 0.02
 
-  # Loss Weights — gencoord representation
   nominal_error_joint_pos: float = 0.1
   nominal_error_joint_vel: float = 3.14
-
-  # Loss Weights — maxcoord representation
-  nominal_error_body_pos: float = 0.05
-  nominal_error_body_rot: float = 0.1
-  nominal_error_body_vel: float = 1.0
-  nominal_error_body_avel: float = 3.14
 
 
 class WorldModelLearner:

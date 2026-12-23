@@ -25,10 +25,6 @@ def rep_state_dim_from_num_joints(num_joints: int) -> int:
   return 10 + 2 * num_joints
 
 
-def rep_state_dim_from_state_dim(state_dim: int) -> int:
-  return rep_state_dim_from_num_joints(infer_num_joints_from_state_dim(state_dim))
-
-
 def full_state_offsets(num_joints: int) -> tuple[int, int, int, int]:
   """Returns start offsets for [qj, root_lin_vel, root_ang_vel, vj] in full state."""
   idx_qj = 7

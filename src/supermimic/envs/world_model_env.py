@@ -53,11 +53,15 @@ class WorldModelEnv:
     # Optional terms must shape the differentiable rollout as well as the
     # real return sampler. Use the same link states and time index for both.
     self._body_costs = []
+    self._transition_costs = []
     for name, term in list(rewards.items()):
       if hasattr(term.func, "from_bodies"):
         if term.weight > 0:
           raise ValueError("Additional body costs require nonpositive weights")
-        self._body_costs.append((dt * term.weight, term.func.from_bodies))
+        if hasattr(term.func, "from_transition"):
+          self._transition_costs.append((dt * term.weight, term.func.from_transition))
+        else:
+          self._body_costs.append((dt * term.weight, term.func.from_bodies))
         del rewards[name]
     self._reward = functools.partial(tracking_reward, rewards, limits, dt)
     # Analytic per-step reward ceiling: positive tracking-reward weights, dt-scaled.
@@ -90,6 +94,9 @@ class WorldModelEnv:
     self.last_actions = batch["prev_action"].detach()
     self.sim_ctx = batch["sim_ctx"]
     self.motion_times = batch["motion_time"]
+    # Imagined trajectory history is local to each replay rollout, isolated
+    # from the physical environment and differentiable across time steps.
+    self._cost_history = [None] * len(self._transition_costs)
     self._update_goal()
     if self.history_length > 1:
       self._past_sensors = self._warmstart_past_sensors(batch)
@@ -117,6 +124,9 @@ class WorldModelEnv:
     )
     for weight, cost in self._body_costs:
       rewards = rewards + weight * cost(self.motion_times, bodies)
+    for i, (weight, cost) in enumerate(self._transition_costs):
+      error, self._cost_history[i] = cost(self.motion_times, bodies, self._cost_history[i])
+      rewards = rewards + weight * error
     self.last_actions = actions
 
     self._compute_commands()

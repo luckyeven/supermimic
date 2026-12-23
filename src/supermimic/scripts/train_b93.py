@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import math
 import os
 from dataclasses import asdict
 from pathlib import Path
@@ -18,14 +19,31 @@ from supermimic.b93_control import (
   peak_profile,
   read_rows,
 )
-from supermimic.runners.b93_focus import FOCUS, B93BalancedCost
+from supermimic.runners.b93_focus import (
+  COMBO_FLIGHTS,
+  FLIP_TIMING,
+  FOCUS,
+  B93BalancedCost,
+  FlipCost,
+  RecoveryCost,
+)
 from supermimic.runners.local_session import write_json
 from supermimic.runners.rise_practice import (
   BALANCED_BANDS,
   BALANCED_MIX,
   BALANCED_PHASES,
   BALANCED_SPIN_CDF,
+  COMBO_BANDS,
+  COMBO_CDF,
   FINE_STAGES,
+  FLIP_ACTOR_LR,
+  FLIP_BANDS,
+  FLIP_CDF,
+  FLIP_MIX,
+  LEAD_FRAMES,
+  RECOVERY_ACTOR_LR,
+  RECOVERY_MIX,
+  TURN_STAGES,
   BalancedSession,
 )
 from supermimic.runners.supermimic_runner import SuperMimicRunner, SuperMimicRunnerCfg
@@ -36,6 +54,7 @@ ROOT = Path(__file__).resolve().parents[3]
 
 DATASET = "b93_all_v5"
 MOTIONS = ROOT / "data" / DATASET
+FLIPS = tuple(FLIP_TIMING)
 
 
 def digest(path: Path) -> str:
@@ -51,8 +70,12 @@ def read_motions() -> dict:
   manifest = json.loads((MOTIONS / "manifest.json").read_text(encoding="utf8"))
   clips = manifest["clips"]
   ids = {clip["id"] for clip in clips}
-  if len(clips) != 64 or len(ids) != 64 or not set(FOCUS) <= ids:
-    raise ValueError("Expected 64 distinct V5 motions including recovery and spin")
+  if (
+    len(clips) != len(ids)
+    or not set(FOCUS) <= ids
+    or tuple(c["id"] for c in clips if c["group"] == "flip") != FLIPS
+  ):
+    raise ValueError("Expected unique motion IDs including recovery, spin and F01-F07")
   for clip in clips:
     name = clip["file"]
     if (
@@ -69,17 +92,44 @@ def read_motions() -> dict:
   return manifest
 
 
+def check_resume(previous: dict, source: dict, manifest: dict) -> str:
+  """Only extend an existing library. Never reinterpret a saved motion index."""
+  original = previous["clips"]
+  prefix = manifest["clips"][:len(original)]
+  expected = dict(source, clips={c["id"]: c["sha256"] for c in prefix})
+  if (
+    not original
+    or previous["dataset"] != DATASET
+    or original != prefix
+    or previous["source"] != expected
+    or previous["joints"] != manifest["joint_names"]
+  ):
+    raise ValueError("Robot, control, or existing reference data differs from checkpoint")
+  return fingerprint(expected)
+
+
 def main():
   parser = argparse.ArgumentParser(description=__doc__)
   parser.add_argument("--directory", type=Path, required=True)
   parser.add_argument("--resume", type=Path, help="Checkpoint with optimizer states")
   parser.add_argument("--iterations", type=int, default=100_000)
+  parser.add_argument("--hours", type=float, help="Stop after this many training hours")
+  parser.add_argument("--flips", action="store_true", help="Emphasize F07 and F01-F06 within the full library")
   parser.add_argument("--envs", type=int, default=1096)
   parser.add_argument(
     "--gui", action="store_true", help="Publish live poses for the Windows viewer"
   )
   parser.add_argument("--seed", type=int, default=93)
+  parser.add_argument(
+    "--recovery",
+    action="store_true",
+    help="Fine-tune full get-ups within the full motion curriculum",
+  )
   args = parser.parse_args()
+  if args.hours is not None and (not math.isfinite(args.hours) or args.hours <= 0):
+    parser.error("--hours must be positive and finite")
+  duration_s = args.hours * 3600 if args.hours is not None else None
+  args.recovery = args.recovery or args.flips
   if args.envs < 1 or args.iterations < 1:
     parser.error("iterations and envs must be positive")
   directory = args.directory.resolve()
@@ -97,16 +147,16 @@ def main():
     "clips": {c["id"]: c["sha256"] for c in clips},
     "control": control,
   }
+  resume_key = None
   if args.resume:
     previous = json.loads(
       (args.resume.parent / "config.json").read_text(encoding="utf8")
     )
-    if (
-      previous["source"] != source
-      or previous["clips"] != clips
-      or previous["joints"] != manifest["joint_names"]
-    ):
-      parser.error("Robot, motion order or PD profile differs from the checkpoint")
+    args.recovery = args.recovery or previous.get("recovery", False)
+    resume_key = check_resume(previous, source, manifest)
+    extra = clips[len(previous["clips"]):]
+    if extra:
+      print("[B93] Appending motions:", ", ".join(c["id"] for c in extra), flush=True)
     if (
       "checkpoint_sha256" in previous
       and digest(args.resume) != previous["checkpoint_sha256"]
@@ -119,7 +169,8 @@ def main():
   torch.manual_seed(args.seed)
   cfg = xuandun_env_cfg(assets=ASSETS, control=control)
   cfg.seed = args.seed
-  cfg.rewards["b93_phase_cost"] = RewardTermCfg(func=B93BalancedCost, weight=-1.0)
+  cost = FlipCost if args.flips else RecoveryCost if args.recovery else B93BalancedCost
+  cfg.rewards["b93_phase_cost"] = RewardTermCfg(func=cost, weight=-1.0)
   focus_cfg = dict(
     version="balanced-library-v1",
     reset_mix=BALANCED_MIX,
@@ -130,6 +181,32 @@ def main():
     full_start_weight="(1 + 2 * decayed_misses / (8 + decayed_trials)) / frames",
     report_decay=0.95,
   )
+  if args.recovery:
+    focus_cfg.update(
+      version="recovery-v1",
+      reset_mix=RECOVERY_MIX,
+      actor_lr=RECOVERY_ACTOR_LR,
+      lead_frames_half_open=LEAD_FRAMES,
+    )
+  if args.flips:
+    for c in clips:
+      key = c["id"]
+      if key in ("F03", "F04") and tuple(c["flight_frames"]) != FLIP_TIMING[key][1:]:
+        parser.error(f"{key} flight frames differ from the practice schedule")
+      if key == "F07" and (
+        tuple(map(tuple, c["flight_ranges"])) != COMBO_FLIGHTS
+        or c["punch_frame"] != 69 or c["frames"] != FLIP_TIMING[key][0]
+      ):
+        parser.error("F07 contact frames differ from the practice schedule")
+    focus_cfg.update(
+      version="flip-launch-v4", reset_mix=FLIP_MIX, actor_lr=FLIP_ACTOR_LR,
+      turn_stages=TURN_STAGES, turn_stance_frames=[175, 185],
+      turn_angular_momentum_target="nominal MJCF centroidal Lz from F07 188:211",
+      f07_turn=dict(target_deg=368, target_frame=214, min_air_deg=360,
+                    max_air_deg=380, training_hz=50, play_hz=400),
+      flip_bands=FLIP_BANDS, flip_phase_cdf=FLIP_CDF, flip_timing=FLIP_TIMING,
+      combo_bands=COMBO_BANDS, combo_phase_cdf=COMBO_CDF, combo_flights=COMBO_FLIGHTS,
+    )
   motion = cfg.commands["motion"]
   motion.sampling_mode = "external"
   dt = cfg.sim.mujoco.timestep * cfg.decimation
@@ -163,7 +240,10 @@ def main():
   params.wm.num_batches = 2
   params.wm.horizon = 8
   params.policy.batch_size = batch_size
-  params.policy.horizon = 16
+  # Include the entire final flight (28 steps) in one differentiable rollout.
+  params.policy.horizon = 32 if args.flips else 16
+  if args.flips and batch_size == 1024:
+    params.policy.batch_size = 768
   run = {
     "pid": os.getpid(),
     "task_id": TASK_ID,
@@ -183,6 +263,9 @@ def main():
     "simulation_only": True,
     "rise_practice": True,
     "balance": True,
+    "recovery": args.recovery,
+    "flips": args.flips,
+    "duration_s": duration_s,
     "focus": focus_cfg,
     "clips": clips,
     "joints": manifest["joint_names"],
@@ -210,7 +293,10 @@ def main():
     raise ValueError("Reference frame count mismatch")
   print(f"[B93] References {runner.motion.time_step_total} frames", flush=True)
   runner.run(
-    local=BalancedSession(directory, fingerprint(source), args.resume, gui=args.gui)
+    local=BalancedSession(
+      directory, fingerprint(source), args.resume, resume_fingerprint=resume_key,
+      gui=args.gui, recovery=args.recovery, flips=args.flips, duration_s=duration_s,
+    )
   )
 
 

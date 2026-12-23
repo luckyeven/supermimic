@@ -51,6 +51,32 @@ class ReplayBuffer:
     self._step = (self._step + 1) % self.buffer_size
     self.num_transitions = min(self.buffer_size, self.num_transitions + 1)
 
+  def focus_starts(self, batch: TensorDict, first: int, stop: int, count: int):
+    """Reserve some single-frame policy starts for a real interval in replay.
+
+    Index the entire stored row, including previous action and sim context.
+    No synthetic state, no cross-episode histories and no reweighting of
+    the multi-frame dynamics batches. Fall back to the original batch when
+    the interval is not present yet.
+    """
+    if count <= 0:
+      return batch
+    if batch.ndim != 1 or "sensor_window" in batch or count >= len(batch):
+      raise ValueError("Expected a partial quota and history_length=1")
+    frames = self._storage["motion_time"]
+    mask = (frames >= first) & (frames < stop)
+    mask &= ~(self._storage["terminated"].bool() | self._storage["truncated"].bool())
+    if self.num_transitions < self.buffer_size:
+      mask[:, self.num_transitions:] = False
+    cdf = mask.flatten().cumsum(0, dtype=torch.int32)
+    draw = (torch.rand(count, device=self.device) * cdf[-1]).int()
+    slot = torch.searchsorted(cdf, draw, right=True).clamp_max(cdf.numel() - 1)
+    chosen = self._storage[slot // self.buffer_size, slot % self.buffer_size]
+    for key in batch.keys():
+      old = batch[key][:count]
+      old.copy_(torch.where(cdf[-1] > 0, chosen[key], old))
+    return batch
+
   def sample_causal(
     self, sequence_length: int, batch_size: int
   ) -> tuple[TensorDict, torch.Tensor]:

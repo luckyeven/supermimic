@@ -3,16 +3,13 @@
   "seed": 93,
   "torch": "2.15.0+cu132",
   "num_envs": 1096,
-  "gui": true,
+  "gui": false,
   "dt": 0.02,
   "episode_length_s": 18.2,
   "ls_iterations": 100,
   "solver_iterations": 32,
   "runner_cfg": {
-    "wandb_project": "supermimic",
     "run_name": "b93_all_v5",
-    "wandb_run_path": null,
-    "headless": true,
     "buffer_size": 512,
     "representation": "gencoord",
     "actor_obs": "rep_state",
@@ -33,13 +30,9 @@
       "nominal_error_root_pose_pos": 0.01,
       "nominal_error_root_pose_ori": 0.02,
       "nominal_error_joint_pos": 0.1,
-      "nominal_error_joint_vel": 3.14,
-      "nominal_error_body_pos": 0.05,
-      "nominal_error_body_rot": 0.1,
-      "nominal_error_body_vel": 1.0,
-      "nominal_error_body_avel": 3.14
+      "nominal_error_joint_vel": 3.14
     },
-    "max_iterations": 52000,
+    "max_iterations": 160000,
     "replay_ratio": 8,
     "latent_dim": 32,
     "actor_hidden_dims": [
@@ -81,8 +74,8 @@
     "policy": {
       "lr": 0.0002,
       "num_batches": 1,
-      "batch_size": 1024,
-      "horizon": 16,
+      "batch_size": 768,
+      "horizon": 32,
       "gamma": 0.99,
       "survival_masking": true,
       "beta2": 0.95,
@@ -167,7 +160,14 @@
       "W01": "e0b348dc5b545bf0524d4bd98f39f5cf834e77b045c631483782c8bcda54f6d0",
       "W02": "7b79966e5acc5de19a7e4a770dca36c238227284ba7c1f2661711485d25fef67",
       "W03": "e6d5694d9493a3d025ba19059cd22e06e201e09af6258e83ef270a49f5ef24cf",
-      "W04": "5f09905ebb651c1769241c2e35e7f7fde9169f4c05706e7710cbe2282789e737"
+      "W04": "5f09905ebb651c1769241c2e35e7f7fde9169f4c05706e7710cbe2282789e737",
+      "F01": "18c81f0458fa6113fbaa160cd4661468c75330dc0f3b95e6d8e53ada5746d666",
+      "F02": "733b59ec2c7546378fa70ce704a5cb753983f70ee47f1433d1b2eba9226c9f54",
+      "F03": "63c98ea364c9ba0895f905c2748b2cd2be04581d0e949e826d06b15cc8fbd9f4",
+      "F04": "123bb7051eea5bb67da20e3cd750860854124acf51c542a8864a136f0e73b517",
+      "F05": "e90c66107056e7a18f6f7a7b60a43de6b07cd081ce4a167b1dd208cfb830dd81",
+      "F06": "c3196688910d20393da373ca0ec3c8b1855e0de9930fdf1311f9c97afc77e309",
+      "F07": "50c7ade99173717a8c07d634c2e37209328cd9d769ddd09d51d909c91993b064"
     },
     "control": {
       "version": "peak-bm10-z2-free-hip-match-v2",
@@ -376,14 +376,20 @@
   "simulation_only": true,
   "rise_practice": true,
   "balance": true,
+  "recovery": true,
+  "flips": true,
   "focus": {
-    "version": "balanced-library-v1",
+    "version": "flip-launch-v4",
     "reset_mix": {
-      "rise": 0.05,
-      "spin": 0.06,
-      "uniform": 0.23,
-      "full": 0.34,
-      "adaptive": 0.32
+      "rise": 0.02,
+      "rise_full": 0.04,
+      "rise_lead": 0.02,
+      "spin": 0.05,
+      "uniform": 0.08,
+      "full": 0.18,
+      "adaptive": 0.1,
+      "flip": 0.15,
+      "combo": 0.36
     },
     "rise_stages": [
       348,
@@ -478,7 +484,341 @@
       0.9
     ],
     "full_start_weight": "(1 + 2 * decayed_misses / (8 + decayed_trials)) / frames",
-    "report_decay": 0.95
+    "report_decay": 0.95,
+    "actor_lr": 5e-05,
+    "lead_frames_half_open": [
+      1,
+      76
+    ],
+    "turn_stages": [
+      {
+        "name": "push",
+        "gains": [
+          1.2,
+          0.9,
+          0.55
+        ],
+        "replay": [
+          171,
+          181,
+          0.22
+        ],
+        "deadline": 0.2
+      },
+      {
+        "name": "twist",
+        "gains": [
+          0.93,
+          1.3,
+          1.05
+        ],
+        "replay": [
+          174,
+          185,
+          0.2
+        ],
+        "deadline": 0.56
+      },
+      {
+        "name": "chain",
+        "gains": [
+          0.88,
+          1.12,
+          1.0
+        ],
+        "replay": [
+          159,
+          182,
+          0.12
+        ],
+        "deadline": 1.0
+      }
+    ],
+    "turn_stance_frames": [
+      175,
+      185
+    ],
+    "turn_angular_momentum_target": "nominal MJCF centroidal Lz from F07 188:211",
+    "f07_turn": {
+      "target_deg": 368,
+      "target_frame": 214,
+      "min_air_deg": 360,
+      "max_air_deg": 380,
+      "training_hz": 50,
+      "play_hz": 400
+    },
+    "flip_bands": {
+      "F01": [
+        [
+          0,
+          1
+        ],
+        [
+          28,
+          48
+        ],
+        [
+          48,
+          58
+        ],
+        [
+          65,
+          78
+        ],
+        [
+          86,
+          106
+        ]
+      ],
+      "F02": [
+        [
+          0,
+          1
+        ],
+        [
+          38,
+          57
+        ],
+        [
+          57,
+          69
+        ],
+        [
+          73,
+          85
+        ],
+        [
+          88,
+          105
+        ]
+      ],
+      "F03": [
+        [
+          0,
+          1
+        ],
+        [
+          34,
+          53
+        ],
+        [
+          53,
+          64
+        ],
+        [
+          65,
+          71
+        ],
+        [
+          80,
+          94
+        ]
+      ],
+      "F04": [
+        [
+          0,
+          1
+        ],
+        [
+          38,
+          56
+        ],
+        [
+          56,
+          66
+        ],
+        [
+          67,
+          73
+        ],
+        [
+          82,
+          97
+        ]
+      ],
+      "F05": [
+        [
+          0,
+          1
+        ],
+        [
+          21,
+          39
+        ],
+        [
+          40,
+          59
+        ],
+        [
+          70,
+          89
+        ],
+        [
+          93,
+          120
+        ]
+      ],
+      "F06": [
+        [
+          0,
+          1
+        ],
+        [
+          21,
+          39
+        ],
+        [
+          40,
+          59
+        ],
+        [
+          70,
+          89
+        ],
+        [
+          93,
+          120
+        ]
+      ]
+    },
+    "flip_phase_cdf": [
+      0.42,
+      0.65,
+      0.81,
+      0.89
+    ],
+    "flip_timing": {
+      "F01": [
+        193,
+        58,
+        114
+      ],
+      "F02": [
+        185,
+        70,
+        118
+      ],
+      "F03": [
+        185,
+        71,
+        97
+      ],
+      "F04": [
+        194,
+        73,
+        100
+      ],
+      "F05": [
+        201,
+        66,
+        130
+      ],
+      "F06": [
+        201,
+        66,
+        130
+      ],
+      "F07": [
+        294,
+        80,
+        215
+      ]
+    },
+    "combo_bands": [
+      [
+        0,
+        1
+      ],
+      [
+        45,
+        75
+      ],
+      [
+        90,
+        109
+      ],
+      [
+        125,
+        143
+      ],
+      [
+        150,
+        164
+      ],
+      [
+        164,
+        173
+      ],
+      [
+        173,
+        177
+      ],
+      [
+        177,
+        181
+      ],
+      [
+        181,
+        185
+      ],
+      [
+        195,
+        207
+      ]
+    ],
+    "combo_phase_cdf": [
+      [
+        0.1,
+        0.12,
+        0.14,
+        0.16,
+        0.2,
+        0.33,
+        0.66,
+        0.91,
+        0.99
+      ],
+      [
+        0.16,
+        0.18,
+        0.2,
+        0.23,
+        0.31,
+        0.48,
+        0.72,
+        0.88,
+        0.96
+      ],
+      [
+        0.4,
+        0.45,
+        0.51,
+        0.6,
+        0.69,
+        0.82,
+        0.91,
+        0.96,
+        0.99
+      ]
+    ],
+    "combo_flights": [
+      [
+        80,
+        106
+      ],
+      [
+        115,
+        141
+      ],
+      [
+        150,
+        176
+      ],
+      [
+        187,
+        215
+      ]
+    ]
   },
   "clips": [
     {
@@ -1747,6 +2087,443 @@
       "file": "W04.npz",
       "max_velocity_fraction": 0.20485480442062673,
       "max_grounded_gap_mm": 9.532255681402729e-05
+    },
+    {
+      "id": "F01",
+      "title": "前滚翻",
+      "frames": 193,
+      "duration_s": 3.84,
+      "sha256": "18c81f0458fa6113fbaa160cd4661468c75330dc0f3b95e6d8e53ada5746d666",
+      "phases": [
+        [
+          0,
+          "站稳预备"
+        ],
+        [
+          10,
+          "屈膝俯身"
+        ],
+        [
+          58,
+          "双手撑地"
+        ],
+        [
+          68,
+          "提髋收腿"
+        ],
+        [
+          81,
+          "沿肩背前滚"
+        ],
+        [
+          94,
+          "臀部着地"
+        ],
+        [
+          107,
+          "双手助撑"
+        ],
+        [
+          114,
+          "脚跟落地"
+        ],
+        [
+          136,
+          "伸膝起身"
+        ],
+        [
+          181,
+          "回到站姿"
+        ]
+      ],
+      "group": "flip",
+      "file": "F01.npz",
+      "max_velocity_fraction": 0.7238680728452019
+    },
+    {
+      "id": "F02",
+      "title": "后滚翻",
+      "frames": 185,
+      "duration_s": 3.68,
+      "sha256": "733b59ec2c7546378fa70ce704a5cb753983f70ee47f1433d1b2eba9226c9f54",
+      "phases": [
+        [
+          0,
+          "站稳预备"
+        ],
+        [
+          12,
+          "屈膝后坐"
+        ],
+        [
+          70,
+          "双手缓冲"
+        ],
+        [
+          77,
+          "臀部着地"
+        ],
+        [
+          88,
+          "沿背后滚"
+        ],
+        [
+          99,
+          "双手接撑"
+        ],
+        [
+          118,
+          "前脚掌落地"
+        ],
+        [
+          149,
+          "伸膝起身"
+        ],
+        [
+          175,
+          "回到站姿"
+        ]
+      ],
+      "group": "flip",
+      "file": "F02.npz",
+      "max_velocity_fraction": 0.8594499959125996
+    },
+    {
+      "id": "F03",
+      "title": "团身前空翻",
+      "frames": 185,
+      "duration_s": 3.68,
+      "sha256": "63c98ea364c9ba0895f905c2748b2cd2be04581d0e949e826d06b15cc8fbd9f4",
+      "phases": [
+        [
+          0,
+          "起势"
+        ],
+        [
+          18,
+          "摆臂"
+        ],
+        [
+          41,
+          "屈膝蓄力"
+        ],
+        [
+          65,
+          "蹬伸"
+        ],
+        [
+          71,
+          "离地"
+        ],
+        [
+          76,
+          "收膝"
+        ],
+        [
+          81,
+          "倒立位"
+        ],
+        [
+          91,
+          "展髋"
+        ],
+        [
+          97,
+          "落地"
+        ],
+        [
+          104,
+          "缓冲到底"
+        ],
+        [
+          114,
+          "回正"
+        ],
+        [
+          174,
+          "站稳"
+        ]
+      ],
+      "flight_frames": [
+        71,
+        97
+      ],
+      "group": "flip",
+      "file": "F03.npz",
+      "max_velocity_fraction": 0.9750002548048192
+    },
+    {
+      "id": "F04",
+      "title": "团身后空翻",
+      "frames": 194,
+      "duration_s": 3.86,
+      "sha256": "123bb7051eea5bb67da20e3cd750860854124acf51c542a8864a136f0e73b517",
+      "phases": [
+        [
+          0,
+          "起势"
+        ],
+        [
+          18,
+          "摆臂"
+        ],
+        [
+          41,
+          "屈膝蓄力"
+        ],
+        [
+          67,
+          "蹬伸"
+        ],
+        [
+          73,
+          "离地"
+        ],
+        [
+          78,
+          "收膝"
+        ],
+        [
+          89,
+          "倒立位"
+        ],
+        [
+          94,
+          "展髋"
+        ],
+        [
+          100,
+          "落地"
+        ],
+        [
+          108,
+          "缓冲到底"
+        ],
+        [
+          118,
+          "回正"
+        ],
+        [
+          183,
+          "站稳"
+        ]
+      ],
+      "flight_frames": [
+        73,
+        100
+      ],
+      "group": "flip",
+      "file": "F04.npz",
+      "max_velocity_fraction": 0.9750000769353095
+    },
+    {
+      "id": "F05",
+      "title": "左侧手翻",
+      "frames": 201,
+      "duration_s": 4.0,
+      "sha256": "e90c66107056e7a18f6f7a7b60a43de6b07cd081ce4a167b1dd208cfb830dd81",
+      "phases": [
+        [
+          0,
+          "站稳预备"
+        ],
+        [
+          20,
+          "屈膝展臂"
+        ],
+        [
+          39,
+          "右腿摆起"
+        ],
+        [
+          66,
+          "左手撑地"
+        ],
+        [
+          98,
+          "双手支撑分腿倒立"
+        ],
+        [
+          103,
+          "转至右手支撑"
+        ],
+        [
+          130,
+          "右脚落地"
+        ],
+        [
+          161,
+          "双脚站稳收臂"
+        ],
+        [
+          193,
+          "回到站姿"
+        ]
+      ],
+      "group": "flip",
+      "file": "F05.npz",
+      "max_velocity_fraction": 0.9544593591590977
+    },
+    {
+      "id": "F06",
+      "title": "右侧手翻",
+      "frames": 201,
+      "duration_s": 4.0,
+      "sha256": "c3196688910d20393da373ca0ec3c8b1855e0de9930fdf1311f9c97afc77e309",
+      "phases": [
+        [
+          0,
+          "站稳预备"
+        ],
+        [
+          20,
+          "屈膝展臂"
+        ],
+        [
+          39,
+          "左腿摆起"
+        ],
+        [
+          66,
+          "右手撑地"
+        ],
+        [
+          98,
+          "双手支撑分腿倒立"
+        ],
+        [
+          103,
+          "转至左手支撑"
+        ],
+        [
+          130,
+          "左脚落地"
+        ],
+        [
+          161,
+          "双脚站稳收臂"
+        ],
+        [
+          193,
+          "回到站姿"
+        ]
+      ],
+      "group": "flip",
+      "file": "F06.npz",
+      "max_velocity_fraction": 0.9544593591590977
+    },
+    {
+      "id": "F07",
+      "title": "助跑三连前空翻 · 前跃转体 360°",
+      "frames": 294,
+      "duration_s": 5.86,
+      "sha256": "50c7ade99173717a8c07d634c2e37209328cd9d769ddd09d51d909c91993b064",
+      "phases": [
+        [
+          0,
+          "起势"
+        ],
+        [
+          12,
+          "加速"
+        ],
+        [
+          55,
+          "跨步并脚"
+        ],
+        [
+          69,
+          "踏跳"
+        ],
+        [
+          80,
+          "第一翻"
+        ],
+        [
+          106,
+          "落地反弹"
+        ],
+        [
+          115,
+          "第二翻"
+        ],
+        [
+          141,
+          "再次蹬地"
+        ],
+        [
+          150,
+          "第三翻"
+        ],
+        [
+          176,
+          "借势前冲"
+        ],
+        [
+          187,
+          "转体起跳"
+        ],
+        [
+          201,
+          "收臂转体"
+        ],
+        [
+          215,
+          "双脚落地"
+        ],
+        [
+          218,
+          "缓冲"
+        ],
+        [
+          255,
+          "亮相"
+        ]
+      ],
+      "flight_ranges": [
+        [
+          80,
+          106
+        ],
+        [
+          115,
+          141
+        ],
+        [
+          150,
+          176
+        ],
+        [
+          187,
+          215
+        ]
+      ],
+      "punch_frame": 69,
+      "approach_contacts": [
+        [
+          "L",
+          0,
+          27
+        ],
+        [
+          "R",
+          0,
+          12
+        ],
+        [
+          "R",
+          29,
+          40
+        ],
+        [
+          "L",
+          43,
+          55
+        ]
+      ],
+      "group": "flip",
+      "file": "F07.npz",
+      "max_velocity_fraction": 0.977000693889856
     }
   ],
   "joints": [
@@ -1782,7 +2559,7 @@
     "neck_yaw",
     "neck_pitch"
   ],
-  "step": 482900,
-  "updates": 258391,
-  "checkpoint_sha256": "d800d2f4654cb050169152f69f6b0f8544775708bc663ef80ab1378c3d878586"
+  "step": 674200,
+  "updates": 360742,
+  "checkpoint_sha256": "584d63a17f75fcaba5e5f2b51b5f13dbc63ac3ba6868cb4497ba578e1ff69ee8"
 }

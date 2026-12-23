@@ -38,14 +38,11 @@ if TYPE_CHECKING:
 
 @dataclass
 class SuperMimicRunnerCfg:
-  """Local B93 settings. Legacy W&B fields preserve serialized run configs."""
+  """B93 training and replay settings."""
 
-  wandb_project: str = "supermimic"
   run_name: str | None = None
-  wandb_run_path: str | None = None
-  headless: bool = True
   buffer_size: int = 1000
-  representation: str = "gencoord"  # "gencoord" or "maxcoord"
+  representation: str = "gencoord"
   actor_obs: str = "rep_state"  # "rep_state" or "proprio"
   log_interval: int = 10
   save_interval: int = 1000

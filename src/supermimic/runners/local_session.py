@@ -34,11 +34,18 @@ class LocalSession:
     resume: Path | None,
     *,
     gui: bool = False,
+    resume_fingerprint: str | None = None,
+    duration_s: float | None = None,
   ):
+    if duration_s is not None and (not math.isfinite(duration_s) or duration_s <= 0):
+      raise ValueError("Training duration must be finite and positive")
+    self.duration_s = duration_s
     self.directory = directory
     self.live = Path("/dev/shm") / (directory.name + ".npz") if gui else None
     self.last_frame = 0.0
     self.fingerprint = fingerprint
+    # The parent can contain a validated prefix of the current motion set.
+    self.resume_fingerprint = resume_fingerprint or fingerprint
     self.resume = resume
     self.updates = self.offset = self.past_updates = 0
 
@@ -62,7 +69,10 @@ class LocalSession:
     }
     if self.resume:
       saved = torch.load(self.resume, map_location=runner.device, weights_only=True)
-      if saved["fingerprint"] != self.fingerprint or saved["task_id"] != runner.task_id:
+      if (
+        saved["fingerprint"] != self.resume_fingerprint
+        or saved["task_id"] != runner.task_id
+      ):
         raise ValueError("Checkpoint belongs to a different robot or motion set")
       runner._wm.load_bundle(saved["world_model"])
       for name in ("actor", "critic"):
@@ -82,6 +92,8 @@ class LocalSession:
       for name, net in self.networks.items()
     }
     self.start = time.monotonic()
+    if self.duration_s is not None:
+      print(f"[B93] Training time budget: {self.duration_s:g} seconds", flush=True)
     print("[B93] Local training:", self.directory, self.names, flush=True)
 
   def observe(self, frames: torch.Tensor) -> None:
@@ -151,7 +163,12 @@ class LocalSession:
 
   def after_step(self, step: int, losses: dict) -> bool:
     r = self.runner
-    end = step == r.cfg.max_iterations
+    # Check after a complete iteration, including optimizer updates. The clock
+    # starts after loading the checkpoint and is reset for each new session.
+    timed_out = (
+      self.duration_s is not None and time.monotonic() - self.start >= self.duration_s
+    )
+    end = timed_out or step == r.cfg.max_iterations
     check = step in (1, 16, 32) or step % r.cfg.log_interval == 0
     if not (end or check or step % r.cfg.save_interval == 0):
       return False
@@ -180,9 +197,17 @@ class LocalSession:
       "losses": metrics,
       "timestamp": time.time(),
     }
+    if self.duration_s is not None:
+      status["duration_s"] = self.duration_s
+      status["remaining_s"] = max(0.0, self.duration_s - status["elapsed_s"])
+      if stop or end:
+        reason = "stop" if stop else "duration" if timed_out else "iterations"
+        status["end_reason"] = reason
+        print(f"[B93] Ending run: {reason} at step {status['step']}", flush=True)
     if self.updates and (step == 32 or stop or end or step % r.cfg.save_interval == 0):
       self.checkpoint(status)
     write_json(self.directory / "status.json", status)
     with (self.directory / "history.jsonl").open("a") as f:
       f.write(json.dumps(status, allow_nan=False) + "\n")
-    return stop
+    # Signal the curriculum layer to save its progress before the runner exits.
+    return stop or timed_out

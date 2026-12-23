@@ -92,6 +92,8 @@ class Actor:
   def __init__(self, path, cfg):
     raw = read_snapshot(path)
     self.hash = hashlib.sha256(raw).hexdigest()
+    if "checkpoint_sha256" in cfg and self.hash != cfg["checkpoint_sha256"]:
+      raise ValueError(f"Checkpoint checksum mismatch: {path}")
     ck = torch.load(io.BytesIO(raw), map_location="cpu", weights_only=True)
     fp = hashlib.sha256(json.dumps(cfg["source"], sort_keys=True).encode()).hexdigest()
     if ck["task_id"] != cfg["task_id"] or ck["fingerprint"] != fp:
@@ -100,6 +102,8 @@ class Actor:
     if runner["history_length"] != 1 or runner["actor_obs"] != "rep_state":
       raise ValueError("Play requires single-frame rep_state observations")
     self.step = int(ck["step"])
+    if "step" in cfg and self.step != cfg["step"]:
+      raise ValueError(f"Checkpoint step mismatch: {path}")
     self.w = ck["actor"]
     self.enc = network(self.w, "encoders.motion.")
     self.dec = network(self.w, "decoder.")
@@ -211,12 +215,20 @@ class Simulator:
   def action(self):
     return self.actor(self.d, self.seq, self.t, self.prev)
 
-  def tick(self):
+  def tick(self, on_substep=None):
     act = self.action()
     if not np.isfinite(act).all():
       raise ValueError("Nonfinite controls")
     self.d.ctrl[:] = self.home + self.scale * act
-    mj.mj_step(self.m, self.d, nstep=self.steps)
+    if on_substep is None:
+      mj.mj_step(self.m, self.d, nstep=self.steps)
+    else:
+      # mj_step leaves the collision and kinematic caches at the start
+      # of the integration interval. Observe those together, never combine
+      # the old contacts with the newly integrated qpos.
+      for _ in range(self.steps):
+        mj.mj_step(self.m, self.d)
+        on_substep(self.d)
     self.prev = act
     self.t += 1
     if abs(self.d.time - self.t * self.cfg["dt"]) > 1.0e-6:

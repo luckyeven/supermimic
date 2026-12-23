@@ -198,7 +198,3 @@ class SimContext(nn.Module):
         return slice(offset, offset + spec.dim)
       offset += spec.dim
     return None
-
-  def denormalize(self, sim_ctx: torch.Tensor, columns: slice) -> torch.Tensor:
-    """Raw values of ``columns`` in the normalized context ``sim_ctx``."""
-    return sim_ctx[..., columns] * self.scale[columns] + self.mean[columns]

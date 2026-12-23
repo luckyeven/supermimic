@@ -20,7 +20,7 @@ mode=${1:-}
 shift || :
 case "$mode" in
   start|resume) ;;
-  *) echo "Usage: bash scripts/b93.sh {start|resume} [--iterations N] [--envs N] [--gui]" >&2; exit 2 ;;
+  *) echo "Usage: bash scripts/b93.sh {start|resume} [--iterations N] [--envs N] [--hours N] [--gui] [--recovery] [--flips]" >&2; exit 2 ;;
 esac
 
 mkdir -p logs
